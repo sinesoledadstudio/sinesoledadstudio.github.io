@@ -8,8 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀️</text></svg>">
-
 </head>
 <body>
 
@@ -95,475 +93,430 @@
         <!-- SECTION 2: SUN WORKS -->
         <section id="works" class="page-section">
             <div class="section-inner">
-                <span class="eyebrow">PORTFOLIO &amp; IMPACT</span>
-                <h2>Sun Works</h2>
+                <span class="eyebrow">PORTFOLIO &amp; DISCIPLINES</span>
+                <h2>Works</h2>
                 <p class="section-sub">
-                    Home to documentary films, visual and written stories, impact campaigns, and masterclasses that raise awareness, direct support, mobilize action, and influence policies.
+                    Explore our Films, Motion, Stills, Masterclass, and Strategic Partners.
                 </p>
 
-                <!-- Subheader Category Filter Pills -->
-                <div class="works-tabs" role="tablist">
-                    <button class="work-tab active yellow-cursor-box" data-filter="all">All Sun Works</button>
-                    <button class="work-tab yellow-cursor-box" data-filter="Films">Films</button>
-                    <button class="work-tab yellow-cursor-box" data-filter="Motion">Motion</button>
-                    <button class="work-tab yellow-cursor-box" data-filter="Stills">Stills</button>
-                    <button class="work-tab yellow-cursor-box" data-filter="Words">Words</button>
-                    <button class="work-tab yellow-cursor-box" data-filter="Masterclass">Masterclass</button>
-                    <button class="work-tab yellow-cursor-box" data-filter="Strategic Partners">Strategic Partners</button>
+                <!-- Subheader Category Filter Pills with Tap Pill Glide Indicator -->
+                <div class="works-tabs" role="tablist" aria-label="Sun Works Categories">
+                    <span id="tab-glide-indicator" class="tab-glide-indicator" aria-hidden="true"></span>
+                    <button type="button" class="work-tab active yellow-cursor-box" role="tab" aria-selected="true" data-filter="all">All Sun Works</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Films">Films</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Motion">Motion</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Stills">Stills</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Masterclass">Masterclass</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Strategic Partners">Strategic Partners</button>
                 </div>
 
-                <!-- ==========================================
-                     1. FILMS SUBSECTION
-                     ========================================== -->
-                <div class="works-category-block" data-category-block="Films">
-                    <h3 class="category-heading">Films</h3>
-                    <div class="films-showcase-list">
+                <!-- 1-Second Skeleton Handoff -->
+                <div id="works-skeleton-handoff" class="works-skeleton-handoff" aria-hidden="true">
+                    <div class="skeleton-row-header"></div>
+                    <div class="skeleton-cards-grid">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
 
-                        <!-- Film 1: Sama Bella, 2025 -->
-                        <article class="film-feature-card yellow-cursor-box">
-                            <div class="film-feature-poster film-card"
+                <div id="works-content-stage" class="works-content-stage">
+
+                    <!-- ==========================================
+                         1. FILMS SUBSECTION (Poster-only cards)
+                         ========================================== -->
+                    <div class="works-category-block" data-category-block="Films">
+                        <h3 class="category-heading">Films and Impact</h3>
+                        <div class="films-poster-grid">
+
+                            <!-- Sama Bella -->
+                            <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
                                  data-media-type="photo"
-                                 data-title="Sama Bella (2025)"
+                                 data-title="Sama Bella, 2025"
                                  data-year="Documentary Film • 2025"
                                  data-desc="In the Southeast Asian diaspora, Bella, a Sama-Bajau indigenous sea nomad transgender woman, reclaims her identity, livelihood, and mobility."
-                                 data-poster="https://drive.google.com/thumbnail?id=1eHbxeBxC5_i7weOWJUUtUktwGq-QXeA9&sz=w1200">
-                                <img src="https://drive.google.com/thumbnail?id=1eHbxeBxC5_i7weOWJUUtUktwGq-QXeA9&sz=w800" alt="Sama Bella 2025 Poster" />
-                                <div class="poster-zoom-hint">Click to View Poster</div>
+                                 data-poster="mediahere/samabellaposter.png">
+                                <img src="mediahere/samabellaposter.png" alt="Sama Bella 2025 Poster" loading="lazy" decoding="async" />
                             </div>
 
-                            <div class="film-feature-body">
-                                <div class="film-feature-header">
-                                    <span class="film-tag">Documentary Film • 2025</span>
-                                    <h4>Sama Bella, 2025</h4>
-                                </div>
-                                <p class="film-synopsis">
-                                    In the Southeast Asian diaspora, Bella, a Sama-Bajau indigenous sea nomad transgender woman, reclaims her identity, livelihood, and mobility.
-                                </p>
-
-                                <div class="impact-block">
-                                    <span class="impact-label">Impact Work</span>
-                                    <ul class="impact-list">
-                                        <li>Raising awareness through community screenings in Southeast Asia, Europe, and the US regions, film festivals, and research conferences</li>
-                                        <li>Direct livelihood support to Bella</li>
-                                        <li>Support on the lobbying of Indigenous Peoples representation of the Sama-Bajau local government units, especially in diaspora areas in the Philippines— Davao, Cebu, and Batangas</li>
-                                        <li>Scholarly written work about the film and the Sama-Bajau queer</li>
-                                    </ul>
-                                </div>
-
-                                <div class="film-resource-links">
-                                    <a href="https://drive.google.com/file/d/1eHbxeBxC5_i7weOWJUUtUktwGq-QXeA9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="resource-pill yellow-cursor-box">Film Poster (Drive)</a>
-                                    <a href="https://drive.google.com/drive/folders/1RFFNsMafjF8hM-1qTPiU-4tO0P81zfNv?usp=sharing" target="_blank" rel="noopener noreferrer" class="resource-pill yellow-cursor-box">Film Stills Folder</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Film 2: Bantay Bukid, 2023 -->
-                        <article class="film-feature-card yellow-cursor-box">
-                            <div class="film-feature-poster film-card"
+                            <!-- Bantay Bukid -->
+                            <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
                                  data-media-type="video"
-                                 data-title="Bantay Bukid (2023)"
+                                 data-title="Bantay Bukid (Forest Guards)"
                                  data-year="Documentary Film • 2023"
                                  data-desc="Indigenous forest guards in Mindanao protect the critically-endangered Philippine eagles and ancestral homes. In its final stronghold, the forest guards are the last line of defense against those determined to destroy the land, people, and wildlife."
-                                 data-poster="https://drive.google.com/thumbnail?id=1Y2C8U6DAGAiEpkj-eN9uGzzANpbXaowv&sz=w1200"
-                                 data-video="https://drive.google.com/file/d/1Y2C8U6DAGAiEpkj-eN9uGzzANpbXaowv/view?usp=sharing">
-                                <img src="https://drive.google.com/thumbnail?id=1Y2C8U6DAGAiEpkj-eN9uGzzANpbXaowv&sz=w800" alt="Bantay Bukid 2023" />
-                                <div class="poster-zoom-hint">&#9654; Watch Trailer</div>
+                                 data-poster="mediahere/bantaybukidposter.jpg"
+                                 data-video="mediahere/bantaybukidpreview.mp4"
+                                 data-trailer-url="https://www.youtube.com/watch?v=NvDrITu7_ok">
+                                <img src="mediahere/bantaybukidposter.jpg" alt="Bantay Bukid (Forest Guards) Poster" loading="lazy" decoding="async" />
                             </div>
 
-                            <div class="film-feature-body">
-                                <div class="film-feature-header">
-                                    <span class="film-tag">Documentary Film • 2023</span>
-                                    <h4>Bantay Bukid, 2023</h4>
-                                </div>
-                                <p class="film-synopsis">
-                                    Indigenous forest guards in Mindanao protect the critically-endangered Philippine eagles and ancestral homes. In its final stronghold, the forest guards are the last line of defense against those determined to destroy the land, people, and wildlife.
-                                </p>
-
-                                <div class="impact-block">
-                                    <span class="impact-label">Impact Work</span>
-                                    <ul class="impact-list">
-                                        <li>Raising awareness through cinemas, schools, and community screenings in the Philippines, international summits, and film diplomacy</li>
-                                        <li>Impact storytelling for the environment</li>
-                                        <li>3 million trees reforestation project at Mount Apo</li>
-                                        <li>Direct support to the forest guards</li>
-                                        <li>Policy lobby on institutionalizing forest guards for decent wage and access to benefits</li>
-                                        <li><strong>Award:</strong> Top 5 of the Reimagine Social and Climate Action Young Global Changers Berlin, Germany</li>
-                                    </ul>
-                                </div>
-
-                                <div class="film-resource-links">
-                                    <a href="https://drive.google.com/file/d/1Y2C8U6DAGAiEpkj-eN9uGzzANpbXaowv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="resource-pill yellow-cursor-box">Trailer (Drive)</a>
-                                    <a href="https://bantaybukid.com" target="_blank" rel="noopener noreferrer" class="resource-pill resource-pill-gold yellow-cursor-box">bantaybukid.com</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Film 3: Yuta, Kalayo, Datos (Soil, Fire, Data) 2021 -->
-                        <article class="film-feature-card yellow-cursor-box">
-                            <div class="film-feature-poster film-card"
+                            <!-- Yuta, Kalayo, Datos -->
+                            <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
                                  data-media-type="video"
-                                 data-title="Yuta, Kalayo, Datos (Soil, Fire, Data) 2021"
+                                 data-title="Yuta, Kalayo, Datos (Soil, Fire, Data)"
                                  data-year="Documentary Film • 2021"
                                  data-desc="T’boli Tau Temwel (indigenous brass caster) Henia and family weaves soil, fire and data for the Indigenous-led enterprise, Sesotunawa."
-                                 data-poster="https://drive.google.com/thumbnail?id=1h-SdmwyeHMFIvg4IO2gmMjH2j-TnCVMe&sz=w1200"
-                                 data-video="https://drive.google.com/file/d/1h-SdmwyeHMFIvg4IO2gmMjH2j-TnCVMe/view?usp=sharing">
-                                <img src="https://drive.google.com/thumbnail?id=1h-SdmwyeHMFIvg4IO2gmMjH2j-TnCVMe&sz=w800" alt="Yuta, Kalayo, Datos 2021" />
-                                <div class="poster-zoom-hint">&#9654; Watch Film</div>
+                                 data-poster="mediahere/yutadots.jpeg"
+                                 data-video="mediahere/ydkpreview.mp4"
+                                 data-trailer-url="https://www.youtube.com/watch?v=tXNSaXmWmow">
+                                <img src="mediahere/datos222.jpeg" alt="Yuta, Kalayo, Datos Poster" loading="lazy" decoding="async" />
                             </div>
 
-                            <div class="film-feature-body">
-                                <div class="film-feature-header">
-                                    <span class="film-tag">Documentary Film • 2021</span>
-                                    <h4>Yuta, Kalayo, Datos (Soil, Fire, Data) 2021</h4>
-                                </div>
-                                <p class="film-synopsis">
-                                    T’boli Tau Temwel (indigenous brass caster) Henia and family weaves soil, fire and data for the Indigenous-led enterprise, Sesotunawa.
-                                </p>
-
-                                <div class="film-resource-links">
-                                    <a href="https://drive.google.com/file/d/1h-SdmwyeHMFIvg4IO2gmMjH2j-TnCVMe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="resource-pill yellow-cursor-box">Watch Film (Drive)</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Additional Films Row: Sa Tuwina (Always) 2021, Liham sa Kasama, Kasama -->
-                        <div class="films-sub-grid">
-                            <div class="film-card film-card-compact yellow-cursor-box"
+                            <!-- Sa Tuwina -->
+                            <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
-                                 data-media-type="photo"
+                                 data-media-type="video"
                                  data-title="Sa Tuwina (Always), 2021"
-                                 data-year="Film • 2021"
+                                 data-year="Documentary Film • 2021"
                                  data-desc="Sa Tuwina (Always), 2021 — Documentary & visual story from Sine Soledad Studio."
-                                 data-poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80">
-                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Sa Tuwina (Always) 2021" />
+                                 data-poster="mediahere/tuwinaposter.jpg"
+                                 data-video="mediahere/tuwin.mp4">
+                                <img src="mediahere/tuwinaposter.jpg" alt="Sa Tuwina (Always) 2021 Poster" loading="lazy" decoding="async" />
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ==========================================
+                         2. MOTION SUBSECTION (12 Full Films)
+                         ========================================== -->
+                    <div class="works-category-block" data-category-block="Motion">
+                        <h3 class="category-heading">Motion</h3>
+                        <div class="motion-grid">
+                            <!-- Motion 01 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Blue Economy Investment Program"
+                                 data-year="Motion"
+                                 data-poster="mediahere/motion1.png"
+                                 data-video="mediahere/1 Blue Economy Investment Program .mp4">
+                                <img src="mediahere/motion1.png" alt="Blue Economy Investment Program" loading="lazy" decoding="async" />
                                 <div class="film-card-overlay">
-                                    <span class="film-tag">Film • 2021</span>
-                                    <h3>Sa Tuwina (Always)</h3>
-                                    <p>Film Link Coming Soon</p>
+                                    <h3>Blue Economy Investment Program</h3>
+                                    <p>&#9654; Watch Full Film</p>
                                 </div>
                             </div>
 
-                            <div class="film-card film-card-compact yellow-cursor-box"
-                                 data-category="Films"
-                                 data-media-type="photo"
-                                 data-title="Liham sa Kasama"
-                                 data-year="Film"
-                                 data-desc="Liham sa Kasama — Documentary & visual story from Sine Soledad Studio."
-                                 data-poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80">
-                                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Liham sa Kasama" />
+                            <!-- Motion 02 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Malapascua Scuba Eco-Adventures"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/2.png"
+                                 data-video="mediahere/2 Malapascua Scuba Eco-Adventures.mp4">
+                                <img src="mediahere/2.png" alt="Malapascua Scuba Eco-Adventures" loading="lazy" decoding="async" />
                                 <div class="film-card-overlay">
-                                    <span class="film-tag">Film</span>
-                                    <h3>Liham sa Kasama</h3>
-                                    <p>Documentary Story</p>
+                                    <h3>Malapascua Scuba Eco-Adventures</h3>
+                                    <p>&#9654; Watch Full Film</p>
                                 </div>
                             </div>
 
-                            <div class="film-card film-card-compact yellow-cursor-box"
-                                 data-category="Films"
-                                 data-media-type="photo"
-                                 data-title="Kasama"
-                                 data-year="Film"
-                                 data-desc="Kasama — Documentary & visual story from Sine Soledad Studio."
-                                 data-poster="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80">
-                                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Kasama" />
+                            <!-- Motion 03 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Agro-DigitalPH"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/3.png"
+                                 data-video="mediahere/3 Agro-DigitalPH.mp4">
+                                <img src="mediahere/3.png" alt="Agro-DigitalPH" loading="lazy" decoding="async" />
                                 <div class="film-card-overlay">
-                                    <span class="film-tag">Film</span>
-                                    <h3>Kasama</h3>
-                                    <p>Documentary Story</p>
+                                    <h3>Agro-DigitalPH</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 04 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Pure Oceans"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/4.png"
+                                 data-video="mediahere/4 Pure Oceans.mp4">
+                                <img src="mediahere/4.png" alt="Pure Oceans" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>Pure Oceans</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 05 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="FishTech Aquaculture"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/5.png"
+                                 data-video="mediahere/5 FishTech Aquaculture.mp4">
+                                <img src="mediahere/5.png" alt="FishTech Aquaculture" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>FishTech Aquaculture</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 06 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Kaizen Aquaventures Inc"
+                                 data-year="Motion "
+                                 
+                                 data-poster="mediahere/6.png"
+                                 data-video="mediahere/6 Kaizen Aquaventures Inc.mp4">
+                                <img src="mediahere/6.png" alt="Kaizen Aquaventures Inc" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>Kaizen Aquaventures Inc</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 07 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Balaw Balaw Impact Storytelling"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/7.png"
+                                 data-video="mediahere/7 Balaw Balaw Impact Storytelling.mp4">
+                                <img src="mediahere/7.png" alt="Balaw Balaw Impact Storytelling" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>Balaw Balaw Impact Storytelling</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 08 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Global and Local Organization for Waste Work Community Video"
+                                 data-year="Motion"
+                                
+                                 data-poster="mediahere/8.png"
+                                 data-video="mediahere/8 Global and Local Organization for Waste Work Community Video.mp4">
+                                <img src="mediahere/8.png" alt="Global and Local Organization for Waste Work Community Video" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>Global and Local Organization for Waste Work Community Video</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 09 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Waste Picker Video"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/9.png"
+                                 data-video="mediahere/9 Waste Picker Video.mp4">
+                                <img src="mediahere/9.png" alt="Waste Picker Video" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>Waste Picker Video</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 10 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="National Society of Parliamentarians Animation"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/10.png"
+                                 data-video="mediahere/10 National Society of Parliamentarians Animation.mp4">
+                                <img src="mediahere/10.png" alt="National Society of Parliamentarians Animation" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>National Society of Parliamentarians Animation</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 11 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Culture-based Conservation"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/11.png"
+                                 data-video="mediahere/11 Culture-based Conservation.mp4">
+                                <img src="mediahere/11.png" alt="Culture-based Conservation" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>Culture-based Conservation</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+
+                            <!-- Motion 12 -->
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Motion"
+                                 data-media-type="full-video"
+                                 data-title="Magic Hands Champion"
+                                 data-year="Motion"
+                                 
+                                 data-poster="mediahere/12.png"
+                                 data-video="mediahere/12 Magic Hands Champion.mp4">
+                                <img src="mediahere/12.png" alt="Magic Hands Champion" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <h3>Magic Hands Champion</h3>
+                                    <p>&#9654; Watch Full Film</p>
                                 </div>
                             </div>
                         </div>
-
                     </div>
+
+                    <!-- ==========================================
+                         3. STILLS SUBSECTION (20-Photo Static Rotating Carousel)
+                         ========================================== -->
+                    <div class="works-category-block" data-category-block="Stills">
+                        <div class="carousel-header-row">
+                            <div>
+                                <h3 class="category-heading">Stills</h3>
+                                <p class="category-subtext">Documentary-inspired photography capturing people, communities, cultures, and meaningful moments.</p>
+                            </div>
+                        </div>
+
+                        <div class="stills-stage-shell" aria-label="Stills Photo Carousel">
+                            <button type="button" id="stills-prev-btn" class="stills-nav-btn" aria-label="Previous Still">&#8592;</button>
+
+                            <div id="stills-stage" class="stills-stage stills-static" role="region" aria-roledescription="carousel" aria-label="20 Documentary Stills" data-static="true">
+                                <!-- Populated and rotated dynamically by script.js across all 20 stills (center photo is static / non-clickable) -->
+                                <div class="still-slot still-slot-prev"></div>
+                                <div class="still-slot still-slot-center"></div>
+                                <div class="still-slot still-slot-next"></div>
+                            </div>
+
+                            <button type="button" id="stills-next-btn" class="stills-nav-btn" aria-label="Next Still">&#8594;</button>
+                        </div>
+
+                        <!-- Hidden master pool of 20 Stills (read by script.js for carousel rotation only) -->
+                        <div id="stills-carousel" class="stills-pool" aria-hidden="true">
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (1).jpg">
+                                <img src="mediahere/still (1).jpg" alt="Still 01" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (2).jpg">
+                                <img src="mediahere/still (2).jpg" alt="Still 02" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (3).jpg">
+                                <img src="mediahere/still (3).jpg" alt="Still 03" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (4).jpg">
+                                <img src="mediahere/still (4).jpg" alt="Still 04" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (5).jpg">
+                                <img src="mediahere/still (5).jpg" alt="Still 05" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (6).jpg">
+                                <img src="mediahere/still (6).jpg" alt="Still 06" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (7).jpg">
+                                <img src="mediahere/still (7).jpg" alt="Still 07" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (8).jpg">
+                                <img src="mediahere/still (8).jpg" alt="Still 08" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (9).jpg">
+                                <img src="mediahere/still (9).jpg" alt="Still 09" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (10).jpg">
+                                <img src="mediahere/still (10).jpg" alt="Still 10" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (11).jpg">
+                                <img src="mediahere/still (11).jpg" alt="Still 11" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (12).jpg">
+                                <img src="mediahere/still (12).jpg" alt="Still 12" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (13).jpg">
+                                <img src="mediahere/still (13).jpg" alt="Still 13" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (14).jpg">
+                                <img src="mediahere/still (14).jpg" alt="Still 14" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (15).jpg">
+                                <img src="mediahere/still (15).jpg" alt="Still 15" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (16).jpg">
+                                <img src="mediahere/still (16).jpg" alt="Still 16" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (17).jpg">
+                                <img src="mediahere/still (17).jpg" alt="Still 17" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (18).jpg">
+                                <img src="mediahere/still (18).jpg" alt="Still 18" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (19).jpg">
+                                <img src="mediahere/still (19).jpg" alt="Still 19" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (20).jpg">
+                                <img src="mediahere/still (20).jpg" alt="Still 20" loading="lazy" decoding="async" />
+                            </div>
+                        </div>
+
+                        <!-- Bottom Scrubber Track with Left/Right Arrows -->
+                        <div class="stills-scrubber-bar">
+                            <button type="button" id="stills-track-prev" class="stills-track-arrow" aria-label="Step Backward">&#9664;</button>
+                            <div id="stills-scrubber-track" class="stills-scrubber-track" role="slider" aria-label="Stills Carousel Progress" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" tabindex="0">
+                                <div id="stills-scrubber-fill" class="stills-scrubber-fill"></div>
+                            </div>
+                            <button type="button" id="stills-track-next" class="stills-track-arrow" aria-label="Step Forward">&#9654;</button>
+                        </div>
+                    </div>
+
+                    <!-- ==========================================
+                         4. MASTERCLASS (Single Film)
+                         ========================================== -->
+                    <div class="works-category-block" data-category-block="Masterclass">
+                        <h3 class="category-heading">Masterclass</h3>
+                        <div class="masterclass-single-grid">
+                            <div class="film-card yellow-cursor-box"
+                                 data-category="Masterclass"
+                                 data-media-type="full-video"
+                                 data-title="Balaw Balaw Impact Storytelling"
+                                 data-year="Masterclass"
+                                
+                                 data-poster="mediahere/7.png"
+                                 data-video="mediahere/7 Balaw Balaw Impact Storytelling.mp4">
+                                <img src="mediahere/7.png" alt="Balaw Balaw Impact Storytelling Masterclass" loading="lazy" decoding="async" />
+                                <div class="film-card-overlay">
+                                    <span class="film-tag">Masterclass</span>
+                                    <h3>Balaw Balaw Impact Storytelling</h3>
+                                    <p>&#9654; Watch Full Film</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==========================================
+                         5. STRATEGIC PARTNERS
+                         ========================================== -->
+                    <div class="works-category-block" data-category-block="Strategic Partners">
+                        <h3 class="category-heading">Strategic Partners</h3>
+                        <div class="partners-banner-wrap">
+                            <img class="partners-banner-img"
+                                 src="mediahere/Sine Soledad Studio.png"
+                                 alt="Sine Soledad Studio Strategic Partners"
+                                 loading="lazy"
+                                 decoding="async" />
+                        </div>
+                    </div>
+
                 </div>
-
-                <!-- ==========================================
-                     2. MOTION SUBSECTION (3-Column Boxes)
-                     ========================================== -->
-                <div class="works-category-block" data-category-block="Motion">
-                    <h3 class="category-heading">Motion</h3>
-
-                    <div class="motion-grid">
-                        <!-- Row 1, Box 1: Blue Economy Investment Program -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Motion"
-                             data-media-type="video"
-                             data-title="Blue Economy Investment Program"
-                             data-year="Motion • Program Video"
-                             data-desc="Blue Economy Investment Program visual feature."
-                             data-poster="https://drive.google.com/thumbnail?id=1KFd3hhMBzdkj4S_Ri2s9d_50V6m1ikGF&sz=w1200"
-                             data-video="https://drive.google.com/file/d/1KFd3hhMBzdkj4S_Ri2s9d_50V6m1ikGF/view?usp=sharing">
-                            <img src="https://drive.google.com/thumbnail?id=1KFd3hhMBzdkj4S_Ri2s9d_50V6m1ikGF&sz=w800" alt="Blue Economy Investment Program" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Motion</span>
-                                <h3>Blue Economy Investment Program</h3>
-                                <p>&#9654; Click to Preview</p>
-                            </div>
-                        </div>
-
-                        <!-- Row 1, Box 2: GLOW Community Video (Drive Folder) -->
-                        <a href="https://drive.google.com/drive/folders/1z8n9f4PfIk1NE2oWv61MipT6Em_2f4ms?usp=sharing"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="film-card film-card-link yellow-cursor-box"
-                           data-category="Motion">
-                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="GLOW Community Video" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Motion • Drive Folder</span>
-                                <h3>GLOW Community Video</h3>
-                                <p>Open Google Drive Folder &#8599;</p>
-                            </div>
-                        </a>
-
-                        <!-- Row 1, Box 3: Balaw Balaw Impact Storytelling -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Motion"
-                             data-media-type="video"
-                             data-title="Balaw Balaw Impact Storytelling"
-                             data-year="Motion • Impact Storytelling"
-                             data-desc="Balaw Balaw Impact Storytelling visual feature."
-                             data-poster="https://drive.google.com/thumbnail?id=1gNsCDFj5NxSQmj-wZO8j1aLho8Ft3ggX&sz=w1200"
-                             data-video="https://drive.google.com/file/d/1gNsCDFj5NxSQmj-wZO8j1aLho8Ft3ggX/view?usp=sharing">
-                            <img src="https://drive.google.com/thumbnail?id=1gNsCDFj5NxSQmj-wZO8j1aLho8Ft3ggX&sz=w800" alt="Balaw Balaw Impact Storytelling" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Motion</span>
-                                <h3>Balaw Balaw Impact Storytelling</h3>
-                                <p>&#9654; Click to Preview</p>
-                            </div>
-                        </div>
-
-                        <!-- Row 2, Box 1: Waste Workers Video -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Motion"
-                             data-media-type="video"
-                             data-title="Waste Workers Video"
-                             data-year="Motion • Documentary Short"
-                             data-desc="Waste Workers Video — highlighting the dignity and voices of waste workers."
-                             data-poster="https://drive.google.com/thumbnail?id=1c0teZl_8gh6a8FmgNjqaDidUeqIy17Dw&sz=w1200"
-                             data-video="https://drive.google.com/file/d/1c0teZl_8gh6a8FmgNjqaDidUeqIy17Dw/view?usp=sharing">
-                            <img src="https://drive.google.com/thumbnail?id=1c0teZl_8gh6a8FmgNjqaDidUeqIy17Dw&sz=w800" alt="Waste Workers Video" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Motion</span>
-                                <h3>Waste Workers Video</h3>
-                                <p>&#9654; Click to Preview</p>
-                            </div>
-                        </div>
-
-                        <!-- Row 2, Box 2: Animation -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Motion"
-                             data-media-type="video"
-                             data-title="Animation"
-                             data-year="Motion • Animated Storytelling"
-                             data-desc="Animated visual storytelling by Sine Soledad Studio."
-                             data-poster="https://drive.google.com/thumbnail?id=1EFUcALF-J_5XI4IoZ1yyAgdU385q3v5w&sz=w1200"
-                             data-video="https://drive.google.com/file/d/1EFUcALF-J_5XI4IoZ1yyAgdU385q3v5w/view?usp=sharing">
-                            <img src="https://drive.google.com/thumbnail?id=1EFUcALF-J_5XI4IoZ1yyAgdU385q3v5w&sz=w800" alt="Animation" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Motion • Animation</span>
-                                <h3>Animation</h3>
-                                <p>&#9654; Click to Preview</p>
-                            </div>
-                        </div>
-
-                        <!-- Row 2, Box 3: Oxfam -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Motion"
-                             data-media-type="video"
-                             data-title="Oxfam"
-                             data-year="Motion • Partner Story"
-                             data-desc="Oxfam impact storytelling video."
-                             data-poster="https://drive.google.com/thumbnail?id=1XngYUxTiM5vC_2zEPZdiasPIuUuBXtkq&sz=w1200"
-                             data-video="https://drive.google.com/file/d/1XngYUxTiM5vC_2zEPZdiasPIuUuBXtkq/view?usp=sharing">
-                            <img src="https://drive.google.com/thumbnail?id=1XngYUxTiM5vC_2zEPZdiasPIuUuBXtkq&sz=w800" alt="Oxfam" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Motion • Partner</span>
-                                <h3>Oxfam</h3>
-                                <p>&#9654; Click to Preview</p>
-                            </div>
-                        </div>
-
-                        <!-- Row 3, Box 1: BEIP Videos -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Motion"
-                             data-media-type="photo"
-                             data-title="BEIP Videos"
-                             data-year="Motion • Video Series"
-                             data-desc="Blue Economy Investment Program (BEIP) video collection."
-                             data-poster="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" alt="BEIP Videos" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Motion • Series</span>
-                                <h3>BEIP Videos</h3>
-                                <p>Blue Economy Video Series</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Motion Bottom Archive Folder Link -->
-                    <div class="motion-bottom-bar">
-                        <a href="https://drive.google.com/drive/folders/1NSkhaQIjnlx4Y18viNWN9acrQNjtiJsR?usp=sharing"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="resource-pill resource-pill-gold yellow-cursor-box">
-                            Explore Full Motion Video Archive (Google Drive) &#8599;
-                        </a>
-                    </div>
-                </div>
-
-                <!-- ==========================================
-                     3. STILLS SUBSECTION (10-Item Carousel)
-                     ========================================== -->
-                <div class="works-category-block" data-category-block="Stills">
-                    <div class="carousel-header-row">
-                        <div>
-                            <h3 class="category-heading">Stills (10)</h3>
-                            <p class="category-subtext">Documentary-inspired photography capturing people, communities, cultures, and meaningful moments.</p>
-                        </div>
-                        <div class="carousel-controls">
-                            <button type="button" id="stills-prev-btn" class="carousel-btn yellow-cursor-box" aria-label="Previous Stills">&#8592;</button>
-                            <button type="button" id="stills-next-btn" class="carousel-btn yellow-cursor-box" aria-label="Next Stills">&#8594;</button>
-                        </div>
-                    </div>
-
-                    <div id="stills-carousel" class="stills-carousel">
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 01" data-year="Stills • 01 / 10" data-desc="Documentary photography still 01." data-poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Still 01" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 01 / 10</span><h3>Coastal Horizons</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 02" data-year="Stills • 02 / 10" data-desc="Documentary photography still 02." data-poster="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80" alt="Still 02" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 02 / 10</span><h3>Ancestral Forest</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 03" data-year="Stills • 03 / 10" data-desc="Documentary photography still 03." data-poster="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Still 03" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 03 / 10</span><h3>Voices of Community</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 04" data-year="Stills • 04 / 10" data-desc="Documentary photography still 04." data-poster="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="Still 04" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 04 / 10</span><h3>Light &amp; Shadow</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 05" data-year="Stills • 05 / 10" data-desc="Documentary photography still 05." data-poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Still 05" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 05 / 10</span><h3>Sea Nomads</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 06" data-year="Stills • 06 / 10" data-desc="Documentary photography still 06." data-poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Still 06" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 06 / 10</span><h3>Behind the Lens</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 07" data-year="Stills • 07 / 10" data-desc="Documentary photography still 07." data-poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Still 07" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 07 / 10</span><h3>Field Notes</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 08" data-year="Stills • 08 / 10" data-desc="Documentary photography still 08." data-poster="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" alt="Still 08" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 08 / 10</span><h3>Living Waters</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 09" data-year="Stills • 09 / 10" data-desc="Documentary photography still 09." data-poster="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Still 09" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 09 / 10</span><h3>Mount Apo Canopy</h3></div>
-                        </div>
-                        <div class="still-slide film-card yellow-cursor-box" data-category="Stills" data-media-type="photo" data-title="Still 10" data-year="Stills • 10 / 10" data-desc="Documentary photography still 10." data-poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Still 10" />
-                            <div class="film-card-overlay"><span class="film-tag">Still 10 / 10</span><h3>Golden Hour</h3></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ==========================================
-                     4. WORDS (Written Stories and Illustrations)
-                     ========================================== -->
-                <div class="works-category-block" data-category-block="Words">
-                    <h3 class="category-heading">Words &mdash; Written Stories &amp; Illustrations</h3>
-                    <div class="words-grid">
-                        <div class="stat-box yellow-cursor-box">
-                            <span class="stat-number">Short Book</span>
-                            <span class="stat-label">Written stories and illustrated short books that translate complex social and cultural realities into accessible, memorable narratives.</span>
-                        </div>
-                        <div class="stat-box yellow-cursor-box">
-                            <span class="stat-number">Storybook &amp; Illustrated Publications</span>
-                            <span class="stat-label">Original storybooks, comics, and visual publications crafted for communities, young readers, and educational campaigns.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ==========================================
-                     5. MASTERCLASS (3 Boxes)
-                     ========================================== -->
-                <div class="works-category-block" data-category-block="Masterclass">
-                    <h3 class="category-heading">Masterclass</h3>
-                    <div class="motion-grid">
-                        <!-- Masterclass 1 -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Masterclass"
-                             data-media-type="video"
-                             data-title="Balaw Balaw Impact Storytelling"
-                             data-year="Masterclass • Impact Storytelling"
-                             data-desc="Balaw Balaw Impact Storytelling workshop and learning experience."
-                             data-poster="https://drive.google.com/thumbnail?id=1gNsCDFj5NxSQmj-wZO8j1aLho8Ft3ggX&sz=w1200"
-                             data-video="https://drive.google.com/file/d/1gNsCDFj5NxSQmj-wZO8j1aLho8Ft3ggX/view?usp=sharing">
-                            <img src="https://drive.google.com/thumbnail?id=1gNsCDFj5NxSQmj-wZO8j1aLho8Ft3ggX&sz=w800" alt="Balaw Balaw Impact Storytelling Masterclass" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Masterclass 01</span>
-                                <h3>Balaw Balaw Impact Storytelling</h3>
-                                <p>Workshop &amp; Storytelling Session</p>
-                            </div>
-                        </div>
-
-                        <!-- Masterclass 2 -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Masterclass"
-                             data-media-type="photo"
-                             data-title="Masterclass with Africa"
-                             data-year="Masterclass • International Exchange"
-                             data-desc="Cross-continental storytelling masterclass and creative exchange with storytellers in Africa."
-                             data-poster="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=800&q=80" alt="Photo with Africa Masterclass" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Masterclass 02</span>
-                                <h3>Photo with Africa</h3>
-                                <p>International Storytelling Workshop</p>
-                            </div>
-                        </div>
-
-                        <!-- Masterclass 3 -->
-                        <div class="film-card yellow-cursor-box"
-                             data-category="Masterclass"
-                             data-media-type="photo"
-                             data-title="Masterclass at the National Museum"
-                             data-year="Masterclass • Cultural Institution"
-                             data-desc="Visual storytelling and cultural heritage masterclass held in partnership with the National Museum."
-                             data-poster="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=1200&q=80">
-                            <img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=800&q=80" alt="Photo with National Museum Masterclass" />
-                            <div class="film-card-overlay">
-                                <span class="film-tag">Masterclass 03</span>
-                                <h3>Photo with National Museum</h3>
-                                <p>Heritage &amp; Impact Storytelling</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ==========================================
-                     6. STRATEGIC PARTNERS
-                     ========================================== -->
-                <div class="works-category-block" data-category-block="Strategic Partners">
-                    <h3 class="category-heading">Strategic Partners</h3>
-                    <div class="partners-grid">
-                        <div class="stat-box yellow-cursor-box">
-                            <span class="stat-number">Indigenous &amp; Grassroots Movements</span>
-                            <span class="stat-label">Collaborating directly with Sama-Bajau diaspora leaders, Mindanao forest guards, and Indigenous-led enterprises like Sesotunawa.</span>
-                        </div>
-                        <div class="stat-box yellow-cursor-box">
-                            <span class="stat-number">Global &amp; Cultural Institutions</span>
-                            <span class="stat-label">Working alongside organizations including Oxfam, Blue Economy Investment Program (BEIP), and the National Museum to mobilize action and policy support.</span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </section>
 
@@ -571,68 +524,63 @@
         <section id="about" class="page-section">
             <div class="section-inner">
                 <span class="eyebrow">SERVICES</span>
-                <h2>Services Under the Sun</h2>
+                <h2>Born Under the Sun</h2>
 
                 <div class="services-grid">
-                    <!-- Box 1: Film Production -> Films -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Films">
                         <span class="stat-number">Film Production</span>
-                        <span class="stat-label">We develop and produce original documentary films and visual stories rooted in people, places, and issues that matter.</span>
+                        <span class="stat-label">Sine Soledad produces independent films rooted in people, places, and issues that matter. We create stories for film festivals, theaters, community screenings, and spaces where stories can move conversations and inspire change.</span>
                     </a>
 
-                    <!-- Box 2: Film Impact & Campaigns -> Films -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Films">
                         <span class="stat-number">Film Impact &amp; Campaigns</span>
-                        <span class="stat-label">We develop impact strategies, audience engagement, and campaigns that connect stories with communities, movements, and meaningful action.</span>
+                        <span class="stat-label">A good story goes on after the credit roll. We work with filmmakers, organizations, and community stakeholders to develop impact strategies that raise awareness, support livelihoods, mobilize communities, and contribute to policy change.</span>
                     </a>
 
-                    <!-- Box 3: Short Video Production -> Motion -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motion">
                         <span class="stat-number">Short Video Production</span>
-                        <span class="stat-label">We create compelling video content, from creative concepts and storytelling to filming and post-production.</span>
+                        <span class="stat-label">Have a story to tell but need something shorter? We turn your impactful projects into compelling videos for organizations, campaigns, events, and initiatives. From planning to production, we'll help you find the right way to tell your story.</span>
                     </a>
 
-                    <!-- Box 4: Animation -> Motion -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motion">
                         <span class="stat-number">Animation</span>
-                        <span class="stat-label">We bring ideas, narratives, and complex subjects to life through thoughtful animated storytelling.</span>
+                        <span class="stat-label">Some stories are better brought to life through animation. We transform your ideas and narratives into engaging animated experiences, making information easier to understand and stories more memorable.</span>
                     </a>
 
-                    <!-- Box 5: Social Media Reels & Content -> Motion -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motion">
                         <span class="stat-number">Social Media Reels &amp; Content</span>
-                        <span class="stat-label">We turn ideas into scroll-stopping stories through creative reels, short-form videos, and engaging visual content made for the digital world.</span>
+                        <span class="stat-label">Let's make your stories stand out in the digital world. We create engaging reels and visual content that can capture attention, communicate your message, and connect with the people you want to reach.</span>
                     </a>
 
-                    <!-- Box 6: Photography -> Stills -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Stills">
                         <span class="stat-number">Photography</span>
-                        <span class="stat-label">We capture people, communities, cultures, and meaningful moments through documentary-inspired photography.</span>
+                        <span class="stat-label">We believe a story has moments worth remembering. Through documentary-inspired photography, we capture people, communities, cultures, places, and the meaningful moments in between with our dedicated photographers.</span>
                     </a>
 
-                    <!-- Box 7: Illustration & Visual Design -> Words -->
-                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Words">
+                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="all">
                         <span class="stat-number">Illustration &amp; Visual Design</span>
-                        <span class="stat-label">We create illustrations, graphics, and layouts that translate ideas into engaging visual experiences.</span>
+                        <span class="stat-label">From an initial idea to a fully developed visual identity, we create illustrations, graphics, and layouts that make your message clearer and more engaging.</span>
                     </a>
 
-                    <!-- Box 8: Web Design and Development -> All Sun Works -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="all">
                         <span class="stat-number">Web Design and Development</span>
-                        <span class="stat-label">From concept to code, we create thoughtful digital spaces that connect people with stories, ideas, and experiences.</span>
+                        <span class="stat-label">Your digital space should tell your story, too. We create thoughtful websites that bring your ideas, work, and identity together, helping you connect with audiences and give your stories a home online.</span>
                     </a>
 
-                    <!-- Box 9: Written Stories & Publications -> Words -->
-                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Words">
+                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="all">
                         <span class="stat-number">Written Stories &amp; Publications</span>
-                        <span class="stat-label">We write and develop stories, storybooks, and comics that make ideas accessible and memorable.</span>
+                        <span class="stat-label">Some stories deserve to be read, shared, and kept. We write and develop stories, storybooks, comics, and publications that make ideas accessible, meaningful, and memorable.</span>
                     </a>
 
-                    <!-- Box 10: Storytelling Masterclasses -> Masterclass -->
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Masterclass">
                         <span class="stat-number">Storytelling Masterclasses</span>
-                        <span class="stat-label">We design workshops and learning experiences that equip individuals and organizations with the tools to tell meaningful stories.</span>
+                        <span class="stat-label">Everyone has a story worth telling. We design workshops, masterclasses, and learning experiences that equip individuals, communities, and organizations with the skills and confidence to tell stories that matter.</span>
                     </a>
+
+                    <div class="stat-box service-box-static service-box-center" aria-label="Transcription and translation services">
+                        <span class="stat-number">Transcription and translation services</span>
+                        <span class="stat-label">Stories travel across languages, and we are here to help them get there. Through our global network, we offer transcription and translation support in Philippine languages, Bahasa Indonesia, Thai, Spanish, Portuguese, Swahili, French… you name it, we got it!</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -643,29 +591,35 @@
                 <span class="eyebrow">CONTACT</span>
                 <h2>Connect With Us</h2>
                 <p class="section-sub">
-                    For collaborations and inquiries under the sun, <br> kindly write at
-                    <a href="mailto:hello@sinesoledad.com" class="direct-email-link">hello@sinesoledad.com</a>
-                    or use our form below.
+                    For collaborations and inquiries under the sun, <br /> kindly write at
+                    <a href="mailto:hello@sinesoledad.com" class="direct-email-link">hello@sinesoledad.com</a>.
                 </p>
+                <div class="contact-actions social-links">
+                    <a href="https://www.instagram.com/sinesoledad.studio/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-icon-link yellow-cursor-box"
+                       aria-label="Sine Soledad Studio on Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.2" />
+                            <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2" />
+                            <circle cx="17.6" cy="6.4" r="1.35" fill="currentColor" />
+                        </svg>
+                    </a>
 
-                <form id="contact-form" class="contact-form">
-                    <div class="form-row">
-                        <div class="input-glow-wrap yellow-cursor-box">
-                            <input type="text" placeholder="Your Name" required />
-                        </div>
-                        <div class="input-glow-wrap yellow-cursor-box">
-                            <input type="email" placeholder="Your Email" required />
-                        </div>
-                    </div>
-                    <div class="input-glow-wrap yellow-cursor-box">
-                        <textarea rows="5" placeholder="Tell us about your project or inquiry..." required></textarea>
-                    </div>
-                    <div class="contact-actions">
-                        <button type="submit" class="cta-btn yellow-cursor-box">Send Message</button>
-                        <a href="mailto:hello@sinesoledad.com" class="email-pill yellow-cursor-box">hello@sinesoledad.com</a>
-                    </div>
-                    <p id="form-status" class="form-status"></p>
-                </form>
+                    <a href="https://www.linkedin.com/company/sine-soledad-studios/home/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-icon-link social-icon-linkedin yellow-cursor-box"
+                       aria-label="Sine Soledad Studio on LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="3.2" fill="currentColor" />
+                            <rect x="6.1" y="9.8" width="2.3" height="7.6" fill="#080808" />
+                            <circle cx="7.25" cy="6.9" r="1.35" fill="#080808" />
+                            <path d="M10.7 9.8h2.2v1.1c.4-.7 1.3-1.3 2.5-1.3 1.9 0 2.9 1.2 2.9 3.4v4.5h-2.3v-4.1c0-1.1-.4-1.8-1.4-1.8-.9 0-1.5.6-1.7 1.3-.1.2-.1.5-.1.8v4.3h-2.3V9.8z" fill="#080808" />
+                        </svg>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -680,31 +634,65 @@
         </div>
     </footer>
 
-    <!-- NETFLIX-STYLE ZOOM-IN PREVIEW MODAL -->
+    <!-- MEDIA MODAL (Preview mode for Films / Full YouTube-style player for Motion & Masterclass) -->
     <div id="film-modal" class="film-modal" aria-hidden="true">
         <div id="film-modal-backdrop" class="film-modal-backdrop"></div>
         <div id="film-modal-box" class="film-modal-box">
-            <button id="close-modal-btn" class="close-modal-btn" title="Close Preview">&times;</button>
+            <button type="button" id="close-modal-btn" class="close-modal-btn" title="Close Player">&times;</button>
 
-            <div class="preview-media-wrapper">
-                <!-- Shown for the first 3 seconds (or full view for Photos) -->
-                <img id="preview-poster" src="" alt="Work Preview" />
+            <div id="preview-media-wrapper" class="preview-media-wrapper">
+                <!-- Poster / Photo view -->
+                <img id="preview-poster" src="" alt="Work Preview" decoding="async" />
 
-                <!-- Fades in after 3 seconds and plays for 15 seconds for .mp4 video works -->
-                <video id="preview-video" muted playsinline></video>
+                <!-- Video element (lazy-loaded on click) -->
+                <video id="preview-video" playsinline preload="none"></video>
 
-                <!-- Fades in after 3 seconds for Google Drive video links -->
-                <iframe id="preview-iframe" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                <!-- Center Play/Pause Effect Overlay (for Full Film / Motion mode) -->
+                <div id="player-center-effect" class="player-center-effect" aria-hidden="true">
+                    <span id="player-center-icon" class="player-center-icon">&#10074;&#10074;</span>
+                </div>
 
-                <!-- Preview Status Badge & Progress Bar -->
+                <!-- Preview Status Badge & Auto Progress Bar (for Films 15s preview mode only) -->
                 <div id="preview-badge" class="preview-badge">Preview in 3...</div>
-                <div class="preview-progress-track">
+                <div id="preview-progress-track" class="preview-progress-track">
                     <div id="preview-progress-bar" class="preview-progress-bar"></div>
+                </div>
+
+                <!-- Custom YouTube-Style Controls Bar (for Motion & Masterclass Full-Film mode) -->
+                <div id="player-controls" class="player-controls" aria-label="Video Controls">
+                    <!-- Interactive Yellow Seek / Progress Bar -->
+                    <div id="player-seek-track" class="player-seek-track" role="slider" aria-label="Seek video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                        <div id="player-seek-fill" class="player-seek-fill"></div>
+                        <div id="player-seek-thumb" class="player-seek-thumb"></div>
+                    </div>
+
+                    <div class="player-controls-row">
+                        <div class="player-controls-left">
+                            <button type="button" id="player-play-btn" class="player-btn" title="Play / Pause" aria-label="Play or Pause">&#10074;&#10074;</button>
+                            <button type="button" id="player-rewind-btn" class="player-btn player-skip-btn" title="Rewind 5 seconds" aria-label="Rewind 5 seconds">&#8634; 5s</button>
+                            <button type="button" id="player-forward-btn" class="player-btn player-skip-btn" title="Fast Forward 5 seconds" aria-label="Fast forward 5 seconds">5s &#8635;</button>
+
+                            <div class="player-volume-group">
+                                <button type="button" id="player-mute-btn" class="player-btn" title="Mute / Unmute" aria-label="Mute or Unmute">&#128266;</button>
+                                <input type="range" id="player-volume-bar" class="player-volume-bar" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+                            </div>
+
+                            <span id="player-time-display" class="player-time-display">0:00 / 0:00</span>
+                        </div>
+
+                        <div class="player-controls-right">
+                            <button type="button" id="player-fullscreen-btn" class="player-btn" title="Fullscreen" aria-label="Toggle Fullscreen">&#x26F6;</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="preview-details">
-                <span id="preview-meta" class="preview-meta"></span>
+                <div class="preview-meta-row">
+                    <span id="preview-meta" class="preview-meta"></span>
+                    <span id="preview-meta-dot" class="meta-dot" style="display: none;">&bull;</span>
+                    <a id="preview-trailer-link" href="#" target="_blank" rel="noopener noreferrer" class="trailer-inline-link" style="display: none;">Click here to watch Full Trailer</a>
+                </div>
                 <h3 id="preview-title"></h3>
                 <p id="preview-desc"></p>
             </div>

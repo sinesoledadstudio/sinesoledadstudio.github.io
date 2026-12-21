@@ -130,9 +130,10 @@ window.addEventListener("DOMContentLoaded", () => {
     const siteFooter = document.getElementById("site-footer");
 
     let introFinished = false;
+    let scrollRafId = null;
 
     function updateLogoPosition(instant = false) {
-        if (!introFinished) return;
+        if (!introFinished || !logoWrapper || !heroLogoSlot) return;
 
         if (instant) {
             logoWrapper.style.transition = "none";
@@ -158,76 +159,165 @@ window.addEventListener("DOMContentLoaded", () => {
         }
 
         if (instant) {
-            logoWrapper.offsetHeight; // Force reflow
+            logoWrapper.offsetHeight;
             logoWrapper.style.transition = "";
         }
     }
 
     // 1. Spin the grey wheel in the center for 3 seconds on the grey screen
-    wheelGroup.classList.add("spin-intro");
+    wheelGroup?.classList.add("spin-intro");
 
-    // 2. Stop spinning and pop out the yellow sun & rays behind the wheel after 3 seconds
+    // 2. Pop out the yellow sun & rays after 3 seconds
     setTimeout(() => {
-        wheelGroup.classList.remove("spin-intro");
-        sunGroup.classList.add("popped");
+        wheelGroup?.classList.remove("spin-intro");
+        sunGroup?.classList.add("popped");
     }, 3000);
 
-    // 3. Move logo to the left of the hero text at the exact same size (5 seconds total)
+    // 3. Dock logo to hero slot (5 seconds total)
     setTimeout(() => {
         introFinished = true;
-        introBackdrop.classList.add("hidden");
-        mainContent.classList.add("visible");
-        mainHeader.classList.add("visible");
-        siteFooter.classList.add("visible");
+        introBackdrop?.classList.add("hidden");
+        mainContent?.classList.add("visible");
+        mainHeader?.classList.add("visible");
+        siteFooter?.classList.add("visible");
         updateLogoPosition(false);
+        syncTabGlideIndicator(true);
 
-        // 4. Wait 1.5 seconds after the logo lands on the left, then start spinning slowly
         setTimeout(() => {
-            wheelGroup.classList.add("spin-slow");
+            wheelGroup?.classList.add("spin-slow");
         }, 1500);
     }, 5000);
 
-    // 5. Move logo between hero-left and header top-left on scroll / resize
-    window.addEventListener("scroll", () => updateLogoPosition(false), { passive: true });
-    window.addEventListener("resize", () => updateLogoPosition(true));
+    // Throttled scroll docking to prevent lag
+    window.addEventListener("scroll", () => {
+        if (!introFinished || scrollRafId !== null) return;
+        scrollRafId = requestAnimationFrame(() => {
+            updateLogoPosition(false);
+            scrollRafId = null;
+        });
+    }, { passive: true });
 
-    // Clicking docked header logo scrolls smoothly back to top
-    logoWrapper.addEventListener("click", () => {
+    window.addEventListener("resize", () => {
+        updateLogoPosition(true);
+        syncTabGlideIndicator(true);
+    });
+
+    logoWrapper?.addEventListener("click", () => {
         if (logoWrapper.classList.contains("header-docked")) {
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
     });
 
-    // 6. Sun Works Category Tabs Filtering (Films, Motion, Stills, Words, Masterclass, Strategic Partners)
-    const workTabs = document.querySelectorAll(".work-tab");
-    const categoryBlocks = document.querySelectorAll(".works-category-block");
+    // 4. Tap Pill Glide + 1-Second Skeleton Handoff for Sun Works
+    const worksTabsContainer = document.querySelector(".works-tabs");
+    const workTabs = Array.from(document.querySelectorAll(".work-tab"));
+    const tabGlideIndicator = document.getElementById("tab-glide-indicator");
+    const categoryBlocks = Array.from(document.querySelectorAll(".works-category-block"));
+    const worksSkeleton = document.getElementById("works-skeleton-handoff");
+    const worksContentStage = document.getElementById("works-content-stage");
 
-    function filterWorksByCategory(filter) {
-        workTabs.forEach((t) => {
-            t.classList.toggle("active", t.dataset.filter === filter);
-        });
+    let activeFilter = "all";
+    let skeletonTimeoutId = null;
+    let handoffRafId = null;
 
+    function syncTabGlideIndicator(instant = false) {
+        if (!worksTabsContainer || !tabGlideIndicator) return;
+        const activeTab = worksTabsContainer.querySelector(".work-tab.active") || workTabs[0];
+        if (!activeTab) return;
+
+        const containerRect = worksTabsContainer.getBoundingClientRect();
+        const tabRect = activeTab.getBoundingClientRect();
+        const offsetLeft = tabRect.left - containerRect.left + worksTabsContainer.scrollLeft;
+
+        if (instant) {
+            tabGlideIndicator.style.transition = "none";
+        }
+
+        tabGlideIndicator.style.width = `${tabRect.width}px`;
+        tabGlideIndicator.style.height = `${tabRect.height}px`;
+        tabGlideIndicator.style.transform = `translate3d(${offsetLeft}px, ${tabRect.top - containerRect.top}px, 0)`;
+        tabGlideIndicator.classList.add("ready");
+
+        if (instant) {
+            tabGlideIndicator.offsetHeight;
+            tabGlideIndicator.style.transition = "";
+        }
+    }
+
+    function applyCategoryVisibility(filter) {
         categoryBlocks.forEach((block) => {
-            if (filter === "all" || block.dataset.categoryBlock === filter) {
-                block.classList.remove("hidden-block");
-            } else {
-                block.classList.add("hidden-block");
-            }
+            const matches = filter === "all" || block.dataset.categoryBlock === filter;
+            block.classList.toggle("hidden-block", !matches);
         });
+    }
+
+    function filterWorksByCategory(filter, options = {}) {
+        const { instant = false, showSkeleton = true } = options;
+        activeFilter = filter;
+
+        workTabs.forEach((tab) => {
+            const isActive = tab.dataset.filter === filter;
+            tab.classList.toggle("active", isActive);
+            tab.setAttribute("aria-selected", String(isActive));
+        });
+
+        syncTabGlideIndicator(instant);
+
+        if (skeletonTimeoutId !== null) {
+            clearTimeout(skeletonTimeoutId);
+            skeletonTimeoutId = null;
+        }
+        if (handoffRafId !== null) {
+            cancelAnimationFrame(handoffRafId);
+            handoffRafId = null;
+        }
+
+        if (!showSkeleton || !worksSkeleton || !worksContentStage) {
+            applyCategoryVisibility(filter);
+            worksContentStage?.classList.remove("is-handing-off");
+            worksSkeleton?.classList.remove("active");
+            worksSkeleton?.setAttribute("aria-hidden", "true");
+            return;
+        }
+
+        worksContentStage.classList.add("is-handing-off");
+        worksSkeleton.classList.add("active");
+        worksSkeleton.setAttribute("aria-hidden", "false");
+
+        skeletonTimeoutId = setTimeout(() => {
+            applyCategoryVisibility(filter);
+            worksSkeleton.classList.remove("active");
+            worksSkeleton.setAttribute("aria-hidden", "true");
+
+            handoffRafId = requestAnimationFrame(() => {
+                worksContentStage.classList.remove("is-handing-off");
+                handoffRafId = null;
+            });
+            skeletonTimeoutId = null;
+        }, 1000);
     }
 
     workTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
-            filterWorksByCategory(tab.dataset.filter);
+            const nextFilter = tab.dataset.filter || "all";
+            if (nextFilter === activeFilter) {
+                syncTabGlideIndicator(false);
+                return;
+            }
+            filterWorksByCategory(nextFilter, { showSkeleton: true });
         });
     });
 
-    // 7. Service Boxes Click -> Navigate to Sun Works & filter to matching category
-    document.querySelectorAll(".service-link-box").forEach((box) => {
+    if (worksTabsContainer) {
+        worksTabsContainer.addEventListener("scroll", () => syncTabGlideIndicator(true), { passive: true });
+    }
+
+    // 5. Service Boxes -> Filter Sun Works & scroll (skip static boxes)
+    document.querySelectorAll(".service-link-box:not(.service-box-static)").forEach((box) => {
         box.addEventListener("click", (e) => {
             e.preventDefault();
             const targetFilter = box.dataset.targetFilter || "all";
-            filterWorksByCategory(targetFilter);
+            filterWorksByCategory(targetFilter, { showSkeleton: true });
             const worksSection = document.getElementById("works");
             if (worksSection) {
                 worksSection.scrollIntoView({ behavior: "smooth" });
@@ -235,21 +325,15 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 8. Stills Carousel Controls
-    const stillsCarousel = document.getElementById("stills-carousel");
-    const stillsPrevBtn = document.getElementById("stills-prev-btn");
-    const stillsNextBtn = document.getElementById("stills-next-btn");
-
-    if (stillsCarousel && stillsPrevBtn && stillsNextBtn) {
-        stillsPrevBtn.addEventListener("click", () => {
-            stillsCarousel.scrollBy({ left: -340, behavior: "smooth" });
+    // Guard: Static service boxes are strictly non-clickable
+    document.querySelectorAll(".service-box-static").forEach((box) => {
+        box.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
         });
-        stillsNextBtn.addEventListener("click", () => {
-            stillsCarousel.scrollBy({ left: 340, behavior: "smooth" });
-        });
-    }
+    });
 
-    // 9. Smooth scroll when clicking navigation links
+    // 6. Smooth scroll for nav links
     document.querySelectorAll('a[href^="#"]:not(.service-link-box)').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
             const targetId = anchor.getAttribute("href");
@@ -263,14 +347,14 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 10. Cursor-Tracking Faded Yellow Gradient Tint inside interactive boxes & header links
+    // 7. Cursor-Tracking Yellow Gradient Glow (skip Strategic Partners banner & static boxes)
     document.querySelectorAll(".yellow-cursor-box").forEach((box) => {
+        if (box.closest('[data-category-block="Strategic Partners"]') || box.classList.contains("service-box-static")) return;
+
         box.addEventListener("mousemove", (e) => {
             const rect = box.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            box.style.setProperty("--cursor-x", `${x}px`);
-            box.style.setProperty("--cursor-y", `${y}px`);
+            box.style.setProperty("--cursor-x", `${e.clientX - rect.left}px`);
+            box.style.setProperty("--cursor-y", `${e.clientY - rect.top}px`);
             box.style.setProperty("--glow-opacity", "1");
         });
 
@@ -279,81 +363,185 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 11. Netflix-Style Work Box Zoom & Live Countdowns (with automatic Google Drive /preview conversion)
+    // Guard: Strategic Partners image is strictly static (never opens modal)
+    document.querySelectorAll('[data-category-block="Strategic Partners"] .film-card, .partners-banner-wrap, .partners-banner-img').forEach((el) => {
+        el.addEventListener("click", (e) => {
+            e.stopPropagation();
+        });
+    });
+
+    // 8. Modal: 15s Preview Mode (Films) + YouTube-Style Full Film Player (Motion & Masterclass)
     const filmModal = document.getElementById("film-modal");
     const filmModalBackdrop = document.getElementById("film-modal-backdrop");
+    const filmModalBox = document.getElementById("film-modal-box");
     const closeModalBtn = document.getElementById("close-modal-btn");
+    const previewMediaWrapper = document.getElementById("preview-media-wrapper");
     const previewPoster = document.getElementById("preview-poster");
     const previewVideo = document.getElementById("preview-video");
-    const previewIframe = document.getElementById("preview-iframe");
     const previewTitle = document.getElementById("preview-title");
     const previewMeta = document.getElementById("preview-meta");
+    const previewMetaDot = document.getElementById("preview-meta-dot");
+    const previewTrailerLink = document.getElementById("preview-trailer-link");
     const previewDesc = document.getElementById("preview-desc");
     const previewBadge = document.getElementById("preview-badge");
+    const previewProgressTrack = document.getElementById("preview-progress-track");
     const previewProgressBar = document.getElementById("preview-progress-bar");
+
+    const playerCenterEffect = document.getElementById("player-center-effect");
+    const playerCenterIcon = document.getElementById("player-center-icon");
+    const playerControls = document.getElementById("player-controls");
+    const playerSeekTrack = document.getElementById("player-seek-track");
+    const playerSeekFill = document.getElementById("player-seek-fill");
+    const playerSeekThumb = document.getElementById("player-seek-thumb");
+    const playerPlayBtn = document.getElementById("player-play-btn");
+    const playerRewindBtn = document.getElementById("player-rewind-btn");
+    const playerForwardBtn = document.getElementById("player-forward-btn");
+    const playerMuteBtn = document.getElementById("player-mute-btn");
+    const playerVolumeBar = document.getElementById("player-volume-bar");
+    const playerTimeDisplay = document.getElementById("player-time-display");
+    const playerFullscreenBtn = document.getElementById("player-fullscreen-btn");
 
     let posterCountdownInterval = null;
     let videoCountdownInterval = null;
+    let previewEndTimeoutId = null;
+    let centerEffectTimeoutId = null;
+    let isFullFilmMode = false;
+    let isScrubbing = false;
+    let lastVolume = 1;
 
-    function formatGoogleDriveUrl(url) {
-        const fileMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-        if (fileMatch && fileMatch[1]) {
-            return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+    function formatTime(seconds) {
+        if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, "0")}`;
+    }
+
+    function triggerCenterEffect(iconHtml) {
+        if (!playerCenterEffect || !playerCenterIcon) return;
+        clearTimeout(centerEffectTimeoutId);
+        playerCenterIcon.innerHTML = iconHtml;
+        playerCenterEffect.classList.remove("show");
+        void playerCenterEffect.offsetWidth;
+        playerCenterEffect.classList.add("show");
+        centerEffectTimeoutId = setTimeout(() => {
+            playerCenterEffect.classList.remove("show");
+        }, 550);
+    }
+
+    function syncPlayButtonState() {
+        const isPaused = previewVideo.paused;
+        if (playerPlayBtn) {
+            playerPlayBtn.innerHTML = isPaused ? "&#9654;" : "&#10074;&#10074;";
         }
-        const idMatch = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
-        if (idMatch && idMatch[1]) {
-            return `https://drive.google.com/file/d/${idMatch[1]}/preview`;
+        previewMediaWrapper?.classList.toggle("is-paused", isPaused);
+    }
+
+    function syncVolumeUI() {
+        const muted = previewVideo.muted || previewVideo.volume === 0;
+        if (playerVolumeBar) {
+            playerVolumeBar.value = String(muted ? 0 : previewVideo.volume);
         }
-        return url;
+        if (playerMuteBtn) {
+            playerMuteBtn.innerHTML = muted ? "&#128263;" : (previewVideo.volume < 0.5 ? "&#128265;" : "&#128266;");
+        }
+    }
+
+    function syncSeekUI() {
+        const duration = previewVideo.duration || 0;
+        const current = previewVideo.currentTime || 0;
+        const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+
+        if (playerSeekFill) playerSeekFill.style.width = `${pct}%`;
+        if (playerSeekThumb) playerSeekThumb.style.left = `${pct}%`;
+        if (playerSeekTrack) playerSeekTrack.setAttribute("aria-valuenow", String(Math.round(pct)));
+        if (playerTimeDisplay) {
+            playerTimeDisplay.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+        }
+    }
+
+    function seekToClientX(clientX) {
+        if (!playerSeekTrack || !previewVideo.duration) return;
+        const rect = playerSeekTrack.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        previewVideo.currentTime = ratio * previewVideo.duration;
+        syncSeekUI();
+    }
+
+    function exitFullscreenIfNeeded() {
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!fsEl) return;
+        if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        }
     }
 
     function resetPreviewTimers() {
         clearInterval(posterCountdownInterval);
         clearInterval(videoCountdownInterval);
+        clearTimeout(previewEndTimeoutId);
+        clearTimeout(centerEffectTimeoutId);
         posterCountdownInterval = null;
         videoCountdownInterval = null;
+        previewEndTimeoutId = null;
+        centerEffectTimeoutId = null;
 
+        previewVideo.onended = null;
         previewVideo.pause();
         previewVideo.removeAttribute("src");
         previewVideo.load();
         previewVideo.classList.remove("playing");
-
-        previewIframe.removeAttribute("src");
-        previewIframe.classList.remove("playing");
+        previewVideo.controls = false;
+        previewVideo.muted = true;
 
         previewPoster.classList.remove("fade-out");
         previewProgressBar.style.transition = "none";
         previewProgressBar.style.width = "0%";
+        playerCenterEffect?.classList.remove("show");
+        isScrubbing = false;
+    }
+
+    function returnToPosterImage(labelText = "Preview Ended") {
+        previewVideo.pause();
+        previewVideo.classList.remove("playing");
+        previewPoster.classList.remove("fade-out");
+        previewBadge.textContent = labelText;
     }
 
     function closeFilmModal() {
+        exitFullscreenIfNeeded();
         filmModal.classList.remove("open");
         filmModal.setAttribute("aria-hidden", "true");
         resetPreviewTimers();
     }
 
     function startVideoPreview(videoUrl) {
-        const isGoogleDrive = videoUrl.includes("drive.google.com");
+        previewVideo.muted = true;
+        previewVideo.controls = false;
         previewPoster.classList.add("fade-out");
-
-        if (isGoogleDrive) {
-            const embedUrl = formatGoogleDriveUrl(videoUrl);
-            previewIframe.src = `${embedUrl}?autoplay=1`;
-            previewIframe.classList.add("playing");
-        } else {
-            previewVideo.src = videoUrl;
-            previewVideo.currentTime = 0;
-            previewVideo.classList.add("playing");
-            previewVideo.play().catch(() => {});
-        }
+        previewVideo.preload = "metadata";
+        previewVideo.src = videoUrl;
+        previewVideo.currentTime = 0;
+        previewVideo.classList.add("playing");
 
         let videoSecondsLeft = 15;
         previewBadge.textContent = `Preview ${videoSecondsLeft}s`;
+
+        previewVideo.play().catch(() => {});
 
         requestAnimationFrame(() => {
             previewProgressBar.style.transition = "width 15s linear";
             previewProgressBar.style.width = "100%";
         });
+
+        previewVideo.onended = () => {
+            clearInterval(videoCountdownInterval);
+            clearTimeout(previewEndTimeoutId);
+            videoCountdownInterval = null;
+            previewEndTimeoutId = null;
+            returnToPosterImage("Preview Ended");
+        };
 
         videoCountdownInterval = setInterval(() => {
             videoSecondsLeft -= 1;
@@ -365,69 +553,383 @@ window.addEventListener("DOMContentLoaded", () => {
                 clearInterval(videoCountdownInterval);
                 videoCountdownInterval = null;
 
-                setTimeout(() => {
-                    previewVideo.pause();
-                    previewVideo.classList.remove("playing");
-                    previewIframe.removeAttribute("src");
-                    previewIframe.classList.remove("playing");
-                    previewPoster.classList.remove("fade-out");
-                    previewBadge.textContent = "Preview Ended";
+                previewEndTimeoutId = setTimeout(() => {
+                    returnToPosterImage("Preview Ended");
                 }, 400);
             }
         }, 1000);
     }
 
-    document.querySelectorAll(".film-card:not(.film-card-link)").forEach((card) => {
-        card.addEventListener("click", () => {
-            resetPreviewTimers();
+    function startFullFilmPlayer(videoUrl) {
+        previewPoster.classList.add("fade-out");
+        previewVideo.muted = false;
+        previewVideo.volume = lastVolume;
+        previewVideo.controls = false;
+        previewVideo.preload = "metadata";
+        previewVideo.src = videoUrl;
+        previewVideo.currentTime = 0;
+        previewVideo.classList.add("playing");
 
-            const mediaType = card.dataset.mediaType;
-            const videoUrl = card.dataset.video;
+        syncVolumeUI();
+        syncSeekUI();
 
-            previewTitle.textContent = card.dataset.title;
-            previewMeta.textContent = card.dataset.year;
-            previewDesc.textContent = card.dataset.desc;
-            previewPoster.src = card.dataset.poster;
+        previewVideo.play().then(() => {
+            syncPlayButtonState();
+        }).catch(() => {
+            previewVideo.muted = true;
+            previewVideo.play().finally(syncPlayButtonState);
+            syncVolumeUI();
+        });
 
-            filmModal.classList.add("open");
-            filmModal.setAttribute("aria-hidden", "false");
+        previewVideo.onended = () => {
+            syncPlayButtonState();
+            syncSeekUI();
+            triggerCenterEffect("&#8634;");
+        };
+    }
 
-            if (mediaType === "photo" || !videoUrl) {
-                previewBadge.textContent = "Photo Still";
-                return;
+    function openCardInModal(card) {
+        if (!card) return;
+        if (card.closest('[data-category-block="Strategic Partners"]')) return;
+        if (card.closest('[data-category-block="Stills"]')) return;
+
+        resetPreviewTimers();
+
+        const mediaType = card.dataset.mediaType;
+        const videoUrl = card.dataset.video;
+        const trailerUrl = card.dataset.trailerUrl;
+
+        isFullFilmMode = mediaType === "full-video" && Boolean(videoUrl);
+
+        previewTitle.textContent = card.dataset.title || "";
+        previewMeta.textContent = card.dataset.year || "";
+        previewDesc.textContent = card.dataset.desc || "";
+        previewPoster.src = card.dataset.poster || "";
+
+        if (trailerUrl && previewTrailerLink && previewMetaDot) {
+            previewTrailerLink.href = trailerUrl;
+            previewTrailerLink.style.display = "inline";
+            previewMetaDot.style.display = "inline";
+        } else if (previewTrailerLink && previewMetaDot) {
+            previewTrailerLink.removeAttribute("href");
+            previewTrailerLink.style.display = "none";
+            previewMetaDot.style.display = "none";
+        }
+
+        const isPhotoOnly = mediaType === "photo" || !videoUrl;
+        filmModalBox.classList.toggle("portrait-mode", isPhotoOnly);
+        filmModalBox.classList.toggle("full-film-mode", isFullFilmMode);
+
+        if (previewBadge) previewBadge.style.display = isFullFilmMode ? "none" : "";
+        if (previewProgressTrack) previewProgressTrack.style.display = isFullFilmMode ? "none" : "";
+        if (playerControls) playerControls.style.display = isFullFilmMode ? "" : "none";
+
+        filmModal.classList.add("open");
+        filmModal.setAttribute("aria-hidden", "false");
+
+        if (isPhotoOnly) {
+            previewBadge.textContent = "Poster / Photo View";
+            return;
+        }
+
+        if (isFullFilmMode) {
+            startFullFilmPlayer(videoUrl);
+            return;
+        }
+
+        let posterSecondsLeft = 3;
+        previewBadge.textContent = `Preview in ${posterSecondsLeft}...`;
+
+        posterCountdownInterval = setInterval(() => {
+            posterSecondsLeft -= 1;
+
+            if (posterSecondsLeft > 0) {
+                previewBadge.textContent = `Preview in ${posterSecondsLeft}...`;
+            } else {
+                clearInterval(posterCountdownInterval);
+                posterCountdownInterval = null;
+                startVideoPreview(videoUrl);
+            }
+        }, 1000);
+    }
+
+    // 9. Stills 20-Photo Static Rotating Spotlight Carousel (no modal open on click)
+    const stillsPoolCards = Array.from(document.querySelectorAll("#stills-carousel .still-slide"));
+    const stillsStage = document.getElementById("stills-stage");
+    const stillsPrevBtn = document.getElementById("stills-prev-btn");
+    const stillsNextBtn = document.getElementById("stills-next-btn");
+    const stillsTrackPrev = document.getElementById("stills-track-prev");
+    const stillsTrackNext = document.getElementById("stills-track-next");
+    const stillsScrubberTrack = document.getElementById("stills-scrubber-track");
+    const stillsScrubberFill = document.getElementById("stills-scrubber-fill");
+
+    let currentStillIndex = 0;
+    let isScrubbingStills = false;
+
+    function getStillAt(offset) {
+        const total = stillsPoolCards.length;
+        if (!total) return null;
+        return stillsPoolCards[(currentStillIndex + offset + total) % total];
+    }
+
+    function syncStillsScrubber() {
+        const total = stillsPoolCards.length;
+        if (!total) return;
+        const pct = ((currentStillIndex + 1) / total) * 100;
+        if (stillsScrubberFill) {
+            stillsScrubberFill.style.width = `${pct}%`;
+        }
+        if (stillsScrubberTrack) {
+            stillsScrubberTrack.setAttribute("aria-valuenow", String(currentStillIndex + 1));
+        }
+    }
+
+    function renderStillsStage(direction = null) {
+        if (!stillsStage || !stillsPoolCards.length) return;
+
+        const prevCard = getStillAt(-1);
+        const centerCard = getStillAt(0);
+        const nextCard = getStillAt(1);
+
+        const slots = [
+            { className: "still-slot-prev", card: prevCard, offset: -1, label: "Previous still" },
+            { className: "still-slot-center", card: centerCard, offset: 0, label: "Current still" },
+            { className: "still-slot-next", card: nextCard, offset: 1, label: "Next still" }
+        ];
+
+        stillsStage.innerHTML = "";
+
+        slots.forEach(({ className, card, offset, label }) => {
+            if (!card) return;
+            const imgSrc = card.dataset.poster || card.querySelector("img")?.getAttribute("src") || "";
+            const imgAlt = card.querySelector("img")?.getAttribute("alt") || "Still";
+
+            const slot = document.createElement("div");
+            slot.className = `still-slot ${className}`;
+            if (direction === "next") slot.classList.add("is-rotating-next");
+            if (direction === "prev") slot.classList.add("is-rotating-prev");
+            slot.setAttribute("aria-label", `${label}: ${imgAlt}`);
+
+            const img = document.createElement("img");
+            img.src = imgSrc;
+            img.alt = imgAlt;
+            img.loading = "eager";
+            img.decoding = "async";
+            img.draggable = false;
+            slot.appendChild(img);
+
+            if (offset !== 0) {
+                slot.setAttribute("role", "button");
+                slot.setAttribute("tabindex", "0");
+                slot.addEventListener("click", () => rotateStills(offset));
+                slot.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        rotateStills(offset);
+                    }
+                });
+            } else {
+                slot.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                });
             }
 
-            let posterSecondsLeft = 3;
-            previewBadge.textContent = `Preview in ${posterSecondsLeft}...`;
-
-            posterCountdownInterval = setInterval(() => {
-                posterSecondsLeft -= 1;
-
-                if (posterSecondsLeft > 0) {
-                    previewBadge.textContent = `Preview in ${posterSecondsLeft}...`;
-                } else {
-                    clearInterval(posterCountdownInterval);
-                    posterCountdownInterval = null;
-                    startVideoPreview(videoUrl);
-                }
-            }, 1000);
+            stillsStage.appendChild(slot);
         });
+
+        syncStillsScrubber();
+    }
+
+    function rotateStills(delta) {
+        const total = stillsPoolCards.length;
+        if (!total) return;
+        currentStillIndex = (currentStillIndex + delta + total) % total;
+        renderStillsStage(delta > 0 ? "next" : "prev");
+    }
+
+    function scrubStillsToClientX(clientX) {
+        if (!stillsScrubberTrack || !stillsPoolCards.length) return;
+        const rect = stillsScrubberTrack.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        const nextIndex = Math.min(
+            stillsPoolCards.length - 1,
+            Math.max(0, Math.round(ratio * (stillsPoolCards.length - 1)))
+        );
+        if (nextIndex !== currentStillIndex) {
+            const dir = nextIndex > currentStillIndex ? "next" : "prev";
+            currentStillIndex = nextIndex;
+            renderStillsStage(dir);
+        }
+    }
+
+    stillsPrevBtn?.addEventListener("click", () => rotateStills(-1));
+    stillsNextBtn?.addEventListener("click", () => rotateStills(1));
+    stillsTrackPrev?.addEventListener("click", () => rotateStills(-1));
+    stillsTrackNext?.addEventListener("click", () => rotateStills(1));
+
+    stillsScrubberTrack?.addEventListener("pointerdown", (e) => {
+        isScrubbingStills = true;
+        stillsScrubberTrack.setPointerCapture?.(e.pointerId);
+        scrubStillsToClientX(e.clientX);
     });
 
-    closeModalBtn.addEventListener("click", closeFilmModal);
-    filmModalBackdrop.addEventListener("click", closeFilmModal);
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && filmModal.classList.contains("open")) {
-            closeFilmModal();
+    stillsScrubberTrack?.addEventListener("pointermove", (e) => {
+        if (!isScrubbingStills) return;
+        scrubStillsToClientX(e.clientX);
+    });
+
+    const endStillsScrub = () => {
+        isScrubbingStills = false;
+    };
+    stillsScrubberTrack?.addEventListener("pointerup", endStillsScrub);
+    stillsScrubberTrack?.addEventListener("pointercancel", endStillsScrub);
+
+    stillsScrubberTrack?.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            rotateStills(-1);
+        } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            rotateStills(1);
         }
     });
 
-    // 12. Contact Form Submission Feedback
-    const contactForm = document.getElementById("contact-form");
-    const formStatus = document.getElementById("form-status");
-    contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        formStatus.textContent = "Thank you for messaging Sine Soledad (hello@sinesoledad.com). We will reply shortly.";
-        contactForm.reset();
+    renderStillsStage(null);
+
+    // Video event listeners for full-film mode
+    previewVideo.addEventListener("loadedmetadata", syncSeekUI);
+    previewVideo.addEventListener("durationchange", syncSeekUI);
+    previewVideo.addEventListener("timeupdate", () => {
+        if (!isScrubbing) syncSeekUI();
     });
+    previewVideo.addEventListener("play", syncPlayButtonState);
+    previewVideo.addEventListener("pause", syncPlayButtonState);
+    previewVideo.addEventListener("volumechange", syncVolumeUI);
+
+    previewVideo.addEventListener("click", () => {
+        if (!isFullFilmMode) return;
+        if (previewVideo.paused) {
+            previewVideo.play().catch(() => {});
+            triggerCenterEffect("&#9654;");
+        } else {
+            previewVideo.pause();
+            triggerCenterEffect("&#10074;&#10074;");
+        }
+    });
+
+    playerPlayBtn?.addEventListener("click", () => {
+        if (previewVideo.paused) {
+            previewVideo.play().catch(() => {});
+            triggerCenterEffect("&#9654;");
+        } else {
+            previewVideo.pause();
+            triggerCenterEffect("&#10074;&#10074;");
+        }
+    });
+
+    playerRewindBtn?.addEventListener("click", () => {
+        previewVideo.currentTime = Math.max(0, (previewVideo.currentTime || 0) - 5);
+        syncSeekUI();
+        triggerCenterEffect("&#8634; 5s");
+    });
+
+    playerForwardBtn?.addEventListener("click", () => {
+        const duration = previewVideo.duration || Infinity;
+        previewVideo.currentTime = Math.min(duration, (previewVideo.currentTime || 0) + 5);
+        syncSeekUI();
+        triggerCenterEffect("5s &#8635;");
+    });
+
+    playerMuteBtn?.addEventListener("click", () => {
+        if (previewVideo.muted || previewVideo.volume === 0) {
+            previewVideo.muted = false;
+            previewVideo.volume = lastVolume > 0 ? lastVolume : 1;
+        } else {
+            lastVolume = previewVideo.volume;
+            previewVideo.muted = true;
+        }
+        syncVolumeUI();
+    });
+
+    playerVolumeBar?.addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        previewVideo.volume = val;
+        previewVideo.muted = val === 0;
+        if (val > 0) lastVolume = val;
+        syncVolumeUI();
+    });
+
+    playerSeekTrack?.addEventListener("pointerdown", (e) => {
+        isScrubbing = true;
+        playerSeekTrack.setPointerCapture?.(e.pointerId);
+        seekToClientX(e.clientX);
+    });
+
+    playerSeekTrack?.addEventListener("pointermove", (e) => {
+        if (!isScrubbing) return;
+        seekToClientX(e.clientX);
+    });
+
+    const endScrub = () => {
+        isScrubbing = false;
+    };
+    playerSeekTrack?.addEventListener("pointerup", endScrub);
+    playerSeekTrack?.addEventListener("pointercancel", endScrub);
+
+    playerSeekTrack?.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            previewVideo.currentTime = Math.max(0, (previewVideo.currentTime || 0) - 5);
+            syncSeekUI();
+        } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            const duration = previewVideo.duration || Infinity;
+            previewVideo.currentTime = Math.min(duration, (previewVideo.currentTime || 0) + 5);
+            syncSeekUI();
+        }
+    });
+
+    playerFullscreenBtn?.addEventListener("click", () => {
+        const target = previewMediaWrapper || filmModalBox;
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!fsEl) {
+            if (target?.requestFullscreen) {
+                target.requestFullscreen().catch(() => {});
+            } else if (target?.webkitRequestFullscreen) {
+                target.webkitRequestFullscreen();
+            } else if (previewVideo.webkitEnterFullscreen) {
+                previewVideo.webkitEnterFullscreen();
+            }
+        } else {
+            exitFullscreenIfNeeded();
+        }
+    });
+
+    // Bind modal clicks to non-stills, non-partners film cards
+    document.querySelectorAll(".film-card").forEach((card) => {
+        if (card.closest('[data-category-block="Strategic Partners"]')) return;
+        if (card.closest('[data-category-block="Stills"]')) return;
+
+        card.addEventListener("click", () => openCardInModal(card));
+    });
+
+    closeModalBtn?.addEventListener("click", closeFilmModal);
+    filmModalBackdrop?.addEventListener("click", closeFilmModal);
+    document.addEventListener("keydown", (e) => {
+        if (!filmModal?.classList.contains("open")) return;
+        if (e.key === "Escape") {
+            closeFilmModal();
+        } else if (isFullFilmMode && e.key === " ") {
+            const tag = document.activeElement?.tagName;
+            if (tag !== "BUTTON" && tag !== "INPUT") {
+                e.preventDefault();
+                playerPlayBtn?.click();
+            }
+        }
+    });
+
+
+    // Initial tab pill alignment
+    syncTabGlideIndicator(true);
 });

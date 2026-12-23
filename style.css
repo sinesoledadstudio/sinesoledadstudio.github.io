@@ -16,9 +16,7 @@ body {
     overflow-x: hidden;
 }
 
-/* ==============================================
-   Faded Yellow Cursor Gradient Spotlight Effect
-   ============================================== */
+
 .yellow-cursor-box {
     position: relative;
     overflow: hidden;
@@ -75,9 +73,7 @@ body {
     pointer-events: none;
 }
 
-/* ==============================================
-   Header & Right Navigation
-   ============================================== */
+
 header#main-header {
     position: fixed;
     top: 0;
@@ -134,9 +130,7 @@ header#main-header.visible {
     transition: transform 0.08s ease;
 }
 
-/* ==============================================
-   Logo Wrapper
-   ============================================== */
+
 #logo-wrapper {
     position: fixed;
     top: 50%;
@@ -214,9 +208,6 @@ header#main-header.visible {
     to   { transform: rotate(360deg); }
 }
 
-/* ==============================================
-   Page Sections
-   ============================================== */
 main,
 #site-footer {
     opacity: 0;
@@ -266,7 +257,7 @@ main.visible,
     font-family: Arial, Helvetica, sans-serif;
     font-size: 0.78rem;
     letter-spacing: 3px;
-    color: #f4d64c;
+    color: #ffcc00;
     margin-bottom: 14px;
 }
 
@@ -283,7 +274,7 @@ main.visible,
 }
 
 .page-section p.hero-impact-statement {
-    font-size: clamp(1.50rem, 1.7vw, 1.38rem);
+    font-size: clamp(1.2rem, 1.7vw, 1.38rem);
     font-weight: 200;
     line-height: 1.55;
     color: #ffffff;
@@ -338,9 +329,7 @@ main.visible,
     background: transparent;
 }
 
-/* ==============================================
-   Sun Works Subheader Tabs + Tap Pill Glide
-   ============================================== */
+
 .works-tabs {
     position: relative;
     display: flex;
@@ -400,9 +389,7 @@ main.visible,
     font-weight: bold;
 }
 
-/* ==============================================
-   1-Second Skeleton Handoff
-   ============================================== */
+
 .works-skeleton-handoff {
     display: none;
     flex-direction: column;
@@ -455,9 +442,6 @@ main.visible,
     transform: translateY(6px);
 }
 
-/* ==============================================
-   Sun Works Sections & Grids
-   ============================================== */
 .works-category-block {
     margin-bottom: 64px;
     content-visibility: auto;
@@ -489,14 +473,11 @@ main.visible,
     margin-bottom: 20px;
 }
 
-.films-poster-grid {
+.films-poster-grid,
+.reels-poster-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-}
-
-.film-poster-card {
-    height: 330px;
 }
 
 .motion-grid {
@@ -586,9 +567,6 @@ main.visible,
     line-height: 1.4;
 }
 
-/* ==============================================
-   Stills 20-Photo Static Rotating Spotlight Carousel
-   ============================================== */
 .carousel-header-row {
     display: flex;
     align-items: flex-end;
@@ -624,6 +602,7 @@ main.visible,
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    contain: layout paint;
 }
 
 .still-slot {
@@ -635,12 +614,15 @@ main.visible,
     flex-shrink: 0;
     user-select: none;
     -webkit-user-drag: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    will-change: transform, opacity;
     transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.4s ease,
-        width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.3s ease,
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease,
+        width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
         box-shadow 0.35s ease;
 }
 
@@ -649,18 +631,20 @@ main.visible,
     height: 100%;
     object-fit: cover;
     display: block;
+    image-rendering: auto;
+    transform: translateZ(0);
     pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
 }
 
 .still-slot-center {
-    width: 54%;
+    width: 56%;
     height: 396px;
     z-index: 3;
     opacity: 1;
     cursor: default;
-    border-color: rgba(244, 214, 76, 0.35);
+    border-color: rgba(244, 214, 76, 0.38);
     box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
 }
 
@@ -671,7 +655,7 @@ main.visible,
     z-index: 2;
     opacity: 0.72;
     cursor: pointer;
-    filter: brightness(0.78);
+    filter: brightness(0.8);
 }
 
 .still-slot-prev {
@@ -684,38 +668,59 @@ main.visible,
 
 .still-slot-prev:hover,
 .still-slot-next:hover {
-    opacity: 0.94;
-    filter: brightness(0.95);
-    border-color: rgba(244, 214, 76, 0.55);
+    opacity: 0.96;
+    filter: brightness(0.98);
+    border-color: rgba(244, 214, 76, 0.6);
+}
+
+.stills-stage-portrait {
+    height: 540px;
+    gap: 18px;
+}
+
+.stills-stage-portrait .still-slot-center {
+    width: 340px;
+    max-width: 58vw;
+    height: 500px;
+    aspect-ratio: 3 / 4.4;
+}
+
+.stills-stage-portrait .still-slot-prev,
+.stills-stage-portrait .still-slot-next {
+    width: 215px;
+    max-width: 22vw;
+    height: 335px;
+    margin: 0;
+    opacity: 0.7;
 }
 
 .still-slot.is-rotating-next {
-    animation: slotSlideNext 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: slotSlideNext 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .still-slot.is-rotating-prev {
-    animation: slotSlidePrev 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: slotSlidePrev 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes slotSlideNext {
     0% {
-        opacity: 0.45;
-        transform: translateX(36px) scale(0.97);
+        opacity: 0.5;
+        transform: translate3d(28px, 0, 0) scale(0.98);
     }
     100% {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
 @keyframes slotSlidePrev {
     0% {
-        opacity: 0.45;
-        transform: translateX(-36px) scale(0.97);
+        opacity: 0.5;
+        transform: translate3d(-28px, 0, 0) scale(0.98);
     }
     100% {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
@@ -742,7 +747,6 @@ main.visible,
     transform: scale(1.08);
 }
 
-/* Bottom Scrubber Bar with Arrows */
 .stills-scrubber-bar {
     display: flex;
     align-items: center;
@@ -760,6 +764,35 @@ main.visible,
     padding: 4px 6px;
     line-height: 1;
     transition: transform 0.16s ease, color 0.16s ease;
+}
+
+
+.page-section p.category-subtext {
+    max-width: none;
+    width: 100%;
+}
+
+
+.carousel-header-row {
+    display: block;
+    margin-bottom: 18px;
+}
+
+.carousel-header-row > div {
+    width: 100%;
+}
+
+.carousel-header-row .category-heading {
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid #222222;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+}
+
+.carousel-header-row .category-subtext {
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 .stills-track-arrow:hover {
@@ -783,12 +816,10 @@ main.visible,
     width: 5%;
     border-radius: 999px;
     background: #f4d64c;
-    transition: width 0.25s ease;
+    transition: width 0.24s ease;
 }
 
-/* ==============================================
-   Strategic Partners: Gold Heading on Dark + White Banner Below
-   ============================================== */
+
 .works-category-block[data-category-block="Strategic Partners"] {
     background-color: transparent;
     color: #ffffff;
@@ -803,9 +834,11 @@ main.visible,
 
 .partners-banner-wrap {
     width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
     background-color: #ffffff;
     border-radius: 12px;
-    padding: 28px 32px;
+    padding: 20px 24px;
     pointer-events: none;
     user-select: none;
 }
@@ -820,9 +853,6 @@ main.visible,
     transform: none !important;
 }
 
-/* ==============================================
-   Services Section Grid + Static Centered Box
-   ============================================== */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -879,9 +909,7 @@ main.visible,
     color: #b5b5b5;
 }
 
-/* ==============================================
-   Contact Section & Direct Email
-   ============================================== */
+
 .direct-email-link {
     color: #f4d64c;
     text-decoration: none;
@@ -894,65 +922,12 @@ main.visible,
     border-color: #fff2a6;
 }
 
-.contact-form {
-    max-width: 680px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-}
-
-.input-glow-wrap {
-    border-radius: 6px;
-}
-
-.contact-form input,
-.contact-form textarea {
-    display: block;
-    width: 100%;
-    padding: 14px 16px;
-    background-color: #121212;
-    border: 1px solid #2b2b2b;
-    border-radius: 6px;
-    color: #ffffff;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.25s ease;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: #f4d64c;
-}
-
 .contact-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 18px;
     margin-top: 8px;
-}
-
-.contact-actions .cta-btn {
-    margin-top: 0;
-}
-
-.email-pill {
-    display: inline-block;
-    padding: 13px 22px;
-    background: #121212;
-    border: 1px solid #2e2e2e;
-    border-radius: 4px;
-    color: #f4d64c;
-    text-decoration: none;
-    font-size: 0.98rem;
-    transition: border-color 0.25s ease, transform 0.2s ease;
 }
 
 .social-links {
@@ -988,14 +963,6 @@ main.visible,
     transform: scale(0.95);
 }
 
-.form-status {
-    color: #f4d64c !important;
-    font-size: 0.95rem !important;
-}
-
-/* ==============================================
-   Footer
-   ============================================== */
 #site-footer {
     background-color: #050505;
     border-top: 1px solid #1c1c1c;
@@ -1032,9 +999,7 @@ main.visible,
     letter-spacing: 0.6px;
 }
 
-/* ==============================================
-   Media Modal
-   ============================================== */
+
 .film-modal {
     position: fixed;
     inset: 0;
@@ -1066,10 +1031,11 @@ main.visible,
     position: relative;
     width: 100%;
     max-width: 820px;
+    max-height: 92vh;
+    overflow-y: auto;
     background: #141414;
     border: 1px solid #2e2e2e;
     border-radius: 12px;
-    overflow: hidden;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95);
     transform: scale(0.75);
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1112,7 +1078,7 @@ main.visible,
 
 .film-modal-box.portrait-mode .preview-media-wrapper {
     aspect-ratio: auto;
-    height: min(68vh, 620px);
+    height: min(60vh, 540px);
 }
 
 .preview-media-wrapper:fullscreen,
@@ -1453,6 +1419,34 @@ main.visible,
     color: #cccccc;
 }
 
+.preview-impact-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #262626;
+}
+
+.preview-impact-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #f4d64c;
+    margin-bottom: 10px;
+}
+
+.preview-impact-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #d4d4d4;
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+.preview-impact-list li {
+    margin-bottom: 6px;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     .tab-glide-indicator,
     .skeleton-row-header,
@@ -1467,11 +1461,16 @@ main.visible,
 
 @media (max-width: 960px) {
     .films-poster-grid,
+    .reels-poster-grid,
     .skeleton-cards-grid {
         grid-template-columns: repeat(2, 1fr);
     }
     .motion-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .partners-banner-wrap {
+        max-width: 640px;
+        padding: 18px 20px;
     }
     .stills-stage {
         height: 340px;
@@ -1484,6 +1483,20 @@ main.visible,
     .still-slot-next {
         width: 22%;
         height: 238px;
+    }
+    .stills-stage-portrait {
+        height: 460px;
+        gap: 12px;
+    }
+    .stills-stage-portrait .still-slot-center {
+        width: 290px;
+        height: 430px;
+    }
+    .stills-stage-portrait .still-slot-prev,
+    .stills-stage-portrait .still-slot-next {
+        width: 165px;
+        height: 265px;
+        margin: 0;
     }
 }
 
@@ -1510,17 +1523,18 @@ main.visible,
         height: 180px;
     }
     .films-poster-grid,
+    .reels-poster-grid,
     .motion-grid,
     .skeleton-cards-grid,
-    .services-grid,
-    .form-row {
+    .services-grid {
         grid-template-columns: 1fr;
     }
     .masterclass-single-grid .film-card {
         height: 260px;
     }
     .partners-banner-wrap {
-        padding: 18px;
+        max-width: 100%;
+        padding: 14px 16px;
     }
     .stills-stage-shell {
         gap: 6px;
@@ -1538,6 +1552,22 @@ main.visible,
         height: 170px;
         margin: 0;
     }
+    .stills-stage-portrait {
+        height: 390px;
+        gap: 8px;
+    }
+    .stills-stage-portrait .still-slot-center {
+        width: 235px;
+        max-width: 68vw;
+        height: 365px;
+    }
+    .stills-stage-portrait .still-slot-prev,
+    .stills-stage-portrait .still-slot-next {
+        width: 74px;
+        max-width: 16vw;
+        height: 215px;
+        margin: 0;
+    }
     .stills-nav-btn {
         flex: 0 0 34px;
         width: 34px;
@@ -1549,5 +1579,8 @@ main.visible,
     }
     .player-time-display {
         display: none;
+    }
+    .preview-details {
+        padding: 20px;
     }
 }

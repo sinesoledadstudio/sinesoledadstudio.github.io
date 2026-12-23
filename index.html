@@ -11,10 +11,9 @@
 </head>
 <body>
 
-    <!-- Grey Backdrop shown during intro -->
     <div id="intro-backdrop"></div>
 
-    <!-- Top Header (Hidden during intro, fades in after intro finishes) -->
+
     <header id="main-header">
         <nav id="top-nav">
             <a href="#works" class="nav-link yellow-cursor-box">Sun Works</a>
@@ -23,44 +22,38 @@
         </nav>
     </header>
 
-    <!-- Animated Logo -->
     <div id="logo-wrapper">
         <svg id="logo-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <!-- Warm Yellow Sun & Flame Fill -->
                 <linearGradient id="sunYellowGrad" x1="20%" y1="10%" x2="80%" y2="90%">
                     <stop offset="0%" stop-color="#f9dc5c" />
                     <stop offset="55%" stop-color="#edd048" />
                     <stop offset="100%" stop-color="#dfb932" />
                 </linearGradient>
 
-                <!-- Inner Highlight Shade on Flames -->
                 <linearGradient id="flameHighlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#fff099" stop-opacity="0.85" />
                     <stop offset="100%" stop-color="#f2d64b" stop-opacity="0.2" />
                 </linearGradient>
 
-                <!-- Light Grey Film Reel / Wheel Fill -->
                 <radialGradient id="reelGreyGrad" cx="50%" cy="50%" r="52%">
                     <stop offset="0%" stop-color="#ececec" />
                     <stop offset="75%" stop-color="#e2e2e2" />
                     <stop offset="100%" stop-color="#d4d4d4" />
                 </radialGradient>
 
-                <!-- Subtle 3D Pop Shadow -->
                 <filter id="logo3dShadow" x="-25%" y="-25%" width="150%" height="150%">
                     <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.55" />
                 </filter>
             </defs>
 
-            <!-- LAYER 1: SUN FLAMES & RADIATING RAYS (Pops out after 3s) -->
             <g id="sun-group" filter="url(#logo3dShadow)">
                 <g id="rays-container" stroke="#e9cb45" stroke-width="1.6" stroke-linecap="round"></g>
                 <g id="flames-container"></g>
                 <circle cx="200" cy="200" r="76" fill="url(#sunYellowGrad)" stroke="#2c2a24" stroke-width="1.8" />
             </g>
 
-            <!-- LAYER 2: INNER LIGHT-GREY WHEEL WITH MOON PHASES -->
+        
             <g id="wheel-group" filter="url(#logo3dShadow)">
                 <circle cx="200" cy="200" r="69" fill="url(#reelGreyGrad)" stroke="#2c2a24" stroke-width="1.8" />
                 <g id="wheel-holes"></g>
@@ -72,13 +65,9 @@
         </svg>
     </div>
 
-    <!-- Main Website Content -->
     <main id="main-content">
-
-        <!-- SECTION 1: HOME -->
         <section id="home" class="page-section hero-section">
             <div class="section-inner hero-layout">
-                <!-- Placeholder slot matching the exact 310x310 intro logo size -->
                 <div id="hero-logo-slot" aria-hidden="true"></div>
 
                 <div class="hero-text-block">
@@ -90,27 +79,29 @@
             </div>
         </section>
 
-        <!-- SECTION 2: SUN WORKS -->
+       
         <section id="works" class="page-section">
             <div class="section-inner">
                 <span class="eyebrow">PORTFOLIO &amp; DISCIPLINES</span>
-                <h2>Works</h2>
+                <h2>Sun Works</h2>
                 <p class="section-sub">
-                    Explore our Films, Motion, Stills, Masterclass, and Strategic Partners.
+                    Home to original films, motions, reels, photographs, illustrations, written stories, impact campaigns, and masterclasses that raise awareness, support livelihood, mobilize action, and win policies.
                 </p>
 
-                <!-- Subheader Category Filter Pills with Tap Pill Glide Indicator -->
+               
                 <div class="works-tabs" role="tablist" aria-label="Sun Works Categories">
                     <span id="tab-glide-indicator" class="tab-glide-indicator" aria-hidden="true"></span>
                     <button type="button" class="work-tab active yellow-cursor-box" role="tab" aria-selected="true" data-filter="all">All Sun Works</button>
                     <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Films">Films</button>
-                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Motion">Motion</button>
-                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Stills">Stills</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Motions">Motions</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Reels">Reels</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Photos">Photos</button>
+                    <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Words">Words</button>
                     <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Masterclass">Masterclass</button>
                     <button type="button" class="work-tab yellow-cursor-box" role="tab" aria-selected="false" data-filter="Strategic Partners">Strategic Partners</button>
                 </div>
 
-                <!-- 1-Second Skeleton Handoff -->
+               
                 <div id="works-skeleton-handoff" class="works-skeleton-handoff" aria-hidden="true">
                     <div class="skeleton-row-header"></div>
                     <div class="skeleton-cards-grid">
@@ -122,57 +113,64 @@
 
                 <div id="works-content-stage" class="works-content-stage">
 
-                    <!-- ==========================================
-                         1. FILMS SUBSECTION (Poster-only cards)
-                         ========================================== -->
+                    
                     <div class="works-category-block" data-category-block="Films">
                         <h3 class="category-heading">Films and Impact</h3>
                         <div class="films-poster-grid">
 
-                            <!-- Sama Bella -->
+                            
                             <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
-                                 data-media-type="photo"
+                                 data-media-type="video"
                                  data-title="Sama Bella, 2025"
                                  data-year="Documentary Film • 2025"
                                  data-desc="In the Southeast Asian diaspora, Bella, a Sama-Bajau indigenous sea nomad transgender woman, reclaims her identity, livelihood, and mobility."
-                                 data-poster="mediahere/samabellaposter.png">
+                                 data-impact-title="Impact work"
+                                 data-impact-items="Raising awareness through screenings in Southeast Asia, Europe, and the US regions, film festivals, and research conferences.||Direct livelihood support to Bella||Support on the lobbying of Indigenous Peoples representation of the Sama-Bajau local government units||Scholarly written works about the film and the queer Sama-Bajau"
+                                 data-poster="mediahere/samabellaposter.png"
+                                 data-video="mediahere/samabellapreview.mp4">
                                 <img src="mediahere/samabellaposter.png" alt="Sama Bella 2025 Poster" loading="lazy" decoding="async" />
                             </div>
 
-                            <!-- Bantay Bukid -->
+                           
                             <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
                                  data-media-type="video"
                                  data-title="Bantay Bukid (Forest Guards)"
                                  data-year="Documentary Film • 2023"
                                  data-desc="Indigenous forest guards in Mindanao protect the critically-endangered Philippine eagles and ancestral homes. In its final stronghold, the forest guards are the last line of defense against those determined to destroy the land, people, and wildlife."
+                                 data-impact-title="Sine Soledad supports Bantay Bukid (Forest Guards) impact work"
+                                 data-impact-items="Raising awareness through cinemas, schools, and community screenings in the Philippines and overseas||3 million endemic trees reforestation project at Mount Apo||Direct support to the forest guards||Impact storytelling and legal workshops with the forest guards and the youth||Policy lobby on institutionalizing forest guards for decent wage and access to benefits||Award: Top 5 of the Reimagine Social and Climate Action Young Global Changers Berlin, Germany"
                                  data-poster="mediahere/bantaybukidposter.jpg"
                                  data-video="mediahere/bantaybukidpreview.mp4"
                                  data-trailer-url="https://www.youtube.com/watch?v=NvDrITu7_ok">
                                 <img src="mediahere/bantaybukidposter.jpg" alt="Bantay Bukid (Forest Guards) Poster" loading="lazy" decoding="async" />
                             </div>
 
-                            <!-- Yuta, Kalayo, Datos -->
+                            
                             <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
                                  data-media-type="video"
                                  data-title="Yuta, Kalayo, Datos (Soil, Fire, Data)"
                                  data-year="Documentary Film • 2021"
                                  data-desc="T’boli Tau Temwel (indigenous brass caster) Henia and family weaves soil, fire and data for the Indigenous-led enterprise, Sesotunawa."
+                                 data-impact-title="Impact work"
+                                 data-impact-items="Raising awareness through community screenings and television in Philippines and Scandinavia region||Direct support to Sesotunawa, the Indigenous-led enterprise"
                                  data-poster="mediahere/yutadots.jpeg"
                                  data-video="mediahere/ydkpreview.mp4"
                                  data-trailer-url="https://www.youtube.com/watch?v=tXNSaXmWmow">
                                 <img src="mediahere/datos222.jpeg" alt="Yuta, Kalayo, Datos Poster" loading="lazy" decoding="async" />
                             </div>
 
-                            <!-- Sa Tuwina -->
+                         
                             <div class="film-card film-poster-card yellow-cursor-box"
                                  data-category="Films"
                                  data-media-type="video"
                                  data-title="Sa Tuwina (Always), 2021"
                                  data-year="Documentary Film • 2021"
                                  data-desc="Sa Tuwina (Always), 2021 — Documentary & visual story from Sine Soledad Studio."
+                                 data-impact-title="Impact work"
+                                 data-impact-items="Raising awareness through global film screenings and gathered support from human rights champions||Raising awareness through screenings in the Philippine Congress, United Nations Human Rights Council in Geneva, Switzerland, and the Hague, Netherlands||Influenced and lobbied Human Rights Defenders Legislation and Anti-Enforced Disappearance Act in the Philippines"
                                  data-poster="mediahere/tuwinaposter.jpg"
                                  data-video="mediahere/tuwin.mp4">
                                 <img src="mediahere/tuwinaposter.jpg" alt="Sa Tuwina (Always) 2021 Poster" loading="lazy" decoding="async" />
@@ -181,317 +179,179 @@
                         </div>
                     </div>
 
-                    <!-- ==========================================
-                         2. MOTION SUBSECTION (12 Full Films)
-                         ========================================== -->
-                    <div class="works-category-block" data-category-block="Motion">
-                        <h3 class="category-heading">Motion</h3>
+                   
+                    <div class="works-category-block" data-category-block="Motions">
+                        <h3 class="category-heading">Motions</h3>
                         <div class="motion-grid">
-                            <!-- Motion 01 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Blue Economy Investment Program"
-                                 data-year="Motion"
-                                 data-poster="mediahere/motion1.png"
-                                 data-video="mediahere/1 Blue Economy Investment Program .mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Blue Economy Investment Program" data-year="Motion" data-poster="mediahere/motion1.png" data-video="mediahere/1 Blue Economy Investment Program .mp4">
                                 <img src="mediahere/motion1.png" alt="Blue Economy Investment Program" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Blue Economy Investment Program</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Blue Economy Investment Program</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 02 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Malapascua Scuba Eco-Adventures"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/2.png"
-                                 data-video="mediahere/2 Malapascua Scuba Eco-Adventures.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Malapascua Scuba Eco-Adventures" data-year="Motion" data-poster="mediahere/2.png" data-video="mediahere/2 Malapascua Scuba Eco-Adventures.mp4">
                                 <img src="mediahere/2.png" alt="Malapascua Scuba Eco-Adventures" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Malapascua Scuba Eco-Adventures</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Malapascua Scuba Eco-Adventures</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 03 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Agro-DigitalPH"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/3.png"
-                                 data-video="mediahere/3 Agro-DigitalPH.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Agro-DigitalPH" data-year="Motion" data-poster="mediahere/3.png" data-video="mediahere/3 Agro-DigitalPH.mp4">
                                 <img src="mediahere/3.png" alt="Agro-DigitalPH" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Agro-DigitalPH</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Agro-DigitalPH</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 04 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Pure Oceans"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/4.png"
-                                 data-video="mediahere/4 Pure Oceans.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Pure Oceans" data-year="Motion" data-poster="mediahere/4.png" data-video="mediahere/4 Pure Oceans.mp4">
                                 <img src="mediahere/4.png" alt="Pure Oceans" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Pure Oceans</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Pure Oceans</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 05 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="FishTech Aquaculture"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/5.png"
-                                 data-video="mediahere/5 FishTech Aquaculture.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="FishTech Aquaculture" data-year="Motion" data-poster="mediahere/5.png" data-video="mediahere/5 FishTech Aquaculture.mp4">
                                 <img src="mediahere/5.png" alt="FishTech Aquaculture" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>FishTech Aquaculture</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>FishTech Aquaculture</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 06 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Kaizen Aquaventures Inc"
-                                 data-year="Motion "
-                                 
-                                 data-poster="mediahere/6.png"
-                                 data-video="mediahere/6 Kaizen Aquaventures Inc.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Kaizen Aquaventures Inc" data-year="Motion" data-poster="mediahere/6.png" data-video="mediahere/6 Kaizen Aquaventures Inc.mp4">
                                 <img src="mediahere/6.png" alt="Kaizen Aquaventures Inc" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Kaizen Aquaventures Inc</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Kaizen Aquaventures Inc</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 07 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Balaw Balaw Impact Storytelling"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/7.png"
-                                 data-video="mediahere/7 Balaw Balaw Impact Storytelling.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Balaw Balaw Impact Storytelling" data-year="Motion" data-poster="mediahere/7.png" data-video="mediahere/7 Balaw Balaw Impact Storytelling.mp4">
                                 <img src="mediahere/7.png" alt="Balaw Balaw Impact Storytelling" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Balaw Balaw Impact Storytelling</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Balaw Balaw Impact Storytelling</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 08 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Global and Local Organization for Waste Work Community Video"
-                                 data-year="Motion"
-                                
-                                 data-poster="mediahere/8.png"
-                                 data-video="mediahere/8 Global and Local Organization for Waste Work Community Video.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Global and Local Organization for Waste Work Community Video" data-year="Motion" data-poster="mediahere/8.png" data-video="mediahere/8 Global and Local Organization for Waste Work Community Video.mp4">
                                 <img src="mediahere/8.png" alt="Global and Local Organization for Waste Work Community Video" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Global and Local Organization for Waste Work Community Video</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Global and Local Organization for Waste Work Community Video</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 09 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Waste Picker Video"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/9.png"
-                                 data-video="mediahere/9 Waste Picker Video.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Waste Picker Video" data-year="Motion" data-poster="mediahere/9.png" data-video="mediahere/9 Waste Picker Video.mp4">
                                 <img src="mediahere/9.png" alt="Waste Picker Video" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Waste Picker Video</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Waste Picker Video</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 10 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="National Society of Parliamentarians Animation"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/10.png"
-                                 data-video="mediahere/10 National Society of Parliamentarians Animation.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="National Society of Parliamentarians Animation" data-year="Motion" data-poster="mediahere/10.png" data-video="mediahere/10 National Society of Parliamentarians Animation.mp4">
                                 <img src="mediahere/10.png" alt="National Society of Parliamentarians Animation" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>National Society of Parliamentarians Animation</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>National Society of Parliamentarians Animation</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 11 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Culture-based Conservation"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/11.png"
-                                 data-video="mediahere/11 Culture-based Conservation.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Culture-based Conservation" data-year="Motion" data-poster="mediahere/11.png" data-video="mediahere/11 Culture-based Conservation.mp4">
                                 <img src="mediahere/11.png" alt="Culture-based Conservation" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Culture-based Conservation</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Culture-based Conservation</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
-
-                            <!-- Motion 12 -->
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Motion"
-                                 data-media-type="full-video"
-                                 data-title="Magic Hands Champion"
-                                 data-year="Motion"
-                                 
-                                 data-poster="mediahere/12.png"
-                                 data-video="mediahere/12 Magic Hands Champion.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Motions" data-media-type="full-video" data-title="Magic Hands Champion" data-year="Motion" data-poster="mediahere/12.png" data-video="mediahere/12 Magic Hands Champion.mp4">
                                 <img src="mediahere/12.png" alt="Magic Hands Champion" loading="lazy" decoding="async" />
-                                <div class="film-card-overlay">
-                                    <h3>Magic Hands Champion</h3>
-                                    <p>&#9654; Watch Full Film</p>
-                                </div>
+                                <div class="film-card-overlay"><h3>Magic Hands Champion</h3><p>&#9654; Watch Full Film</p></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ==========================================
-                         3. STILLS SUBSECTION (20-Photo Static Rotating Carousel)
-                         ========================================== -->
-                    <div class="works-category-block" data-category-block="Stills">
+                    
+                    <div class="works-category-block" data-category-block="Reels">
+                        <h3 class="category-heading">Reels</h3>
+                        <p class="category-subtext">Let's make your stories stand out in the digital world. We create engaging reels and visual content that can capture attention, communicate your message, and connect with the people you want to reach.</p>
+                        <div class="films-poster-grid reels-poster-grid">
+                            <div class="film-card film-poster-card yellow-cursor-box" data-category="Reels" data-media-type="full-video" data-title="Reel 01" data-year="Reel" data-desc="Add your reel description here." data-poster="mediahere/bantaybukidreel.png" data-video="mediahere/BANTAYBUKIDREEL.mp4">
+                                <img src="mediahere/bantaybukidreel.png" alt="Reel 01 Poster" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="film-card film-poster-card yellow-cursor-box" data-category="Reels" data-media-type="full-video" data-title="Reel 02" data-year="Reel" data-desc="Add your reel description here." data-poster="mediahere/eaglereel.png" data-video="mediahere/EAGLE REEL.mp4">
+                                <img src="mediahere/eaglereel.png" alt="Reel 02 Poster" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="film-card film-poster-card yellow-cursor-box" data-category="Reels" data-media-type="full-video" data-title="Reel 03" data-year="Reel" data-desc="Add your reel description here." data-poster="mediahere/gutingreel.png" data-video="mediahere/GUTINGREEL.mp4">
+                                <img src="mediahere/gutingreel.png" alt="Reel 03 Poster" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="film-card film-poster-card yellow-cursor-box" data-category="Reels" data-media-type="full-video" data-title="Reel 04" data-year="Reel" data-desc="Add your reel description here." data-poster="mediahere/makilala.png" data-video="mediahere/MAKILALA REEL.mp4">
+                                <img src="mediahere/makilala.png" alt="Reel 04 Poster" loading="lazy" decoding="async" />
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="works-category-block" data-category-block="Photos">
                         <div class="carousel-header-row">
                             <div>
-                                <h3 class="category-heading">Stills</h3>
-                                <p class="category-subtext">Documentary-inspired photography capturing people, communities, cultures, and meaningful moments.</p>
+                                <h3 class="category-heading">Photos</h3>
+                                <p class="category-subtext">Through documentary-inspired photography, we capture people, communities, cultures, places, and the meaningful moments in between with our dedicated photographers.</p>
                             </div>
                         </div>
 
-                        <div class="stills-stage-shell" aria-label="Stills Photo Carousel">
-                            <button type="button" id="stills-prev-btn" class="stills-nav-btn" aria-label="Previous Still">&#8592;</button>
+                        <div class="stills-stage-shell" data-carousel-id="photos" data-carousel-orientation="landscape" aria-label="Photos Carousel">
+                            <button type="button" class="stills-nav-btn carousel-prev-btn" aria-label="Previous Photo">&#8592;</button>
 
-                            <div id="stills-stage" class="stills-stage stills-static" role="region" aria-roledescription="carousel" aria-label="20 Documentary Stills" data-static="true">
-                                <!-- Populated and rotated dynamically by script.js across all 20 stills (center photo is static / non-clickable) -->
+                            <div class="stills-stage stills-static" role="region" aria-roledescription="carousel" aria-label="20 Documentary Photos" data-static="true">
                                 <div class="still-slot still-slot-prev"></div>
                                 <div class="still-slot still-slot-center"></div>
                                 <div class="still-slot still-slot-next"></div>
                             </div>
 
-                            <button type="button" id="stills-next-btn" class="stills-nav-btn" aria-label="Next Still">&#8594;</button>
+                            <button type="button" class="stills-nav-btn carousel-next-btn" aria-label="Next Photo">&#8594;</button>
                         </div>
 
-                        <!-- Hidden master pool of 20 Stills (read by script.js for carousel rotation only) -->
-                        <div id="stills-carousel" class="stills-pool" aria-hidden="true">
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (1).jpg">
-                                <img src="mediahere/still (1).jpg" alt="Still 01" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (2).jpg">
-                                <img src="mediahere/still (2).jpg" alt="Still 02" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (3).jpg">
-                                <img src="mediahere/still (3).jpg" alt="Still 03" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (4).jpg">
-                                <img src="mediahere/still (4).jpg" alt="Still 04" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (5).jpg">
-                                <img src="mediahere/still (5).jpg" alt="Still 05" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (6).jpg">
-                                <img src="mediahere/still (6).jpg" alt="Still 06" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (7).jpg">
-                                <img src="mediahere/still (7).jpg" alt="Still 07" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (8).jpg">
-                                <img src="mediahere/still (8).jpg" alt="Still 08" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (9).jpg">
-                                <img src="mediahere/still (9).jpg" alt="Still 09" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (10).jpg">
-                                <img src="mediahere/still (10).jpg" alt="Still 10" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (11).jpg">
-                                <img src="mediahere/still (11).jpg" alt="Still 11" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (12).jpg">
-                                <img src="mediahere/still (12).jpg" alt="Still 12" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (13).jpg">
-                                <img src="mediahere/still (13).jpg" alt="Still 13" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (14).jpg">
-                                <img src="mediahere/still (14).jpg" alt="Still 14" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (15).jpg">
-                                <img src="mediahere/still (15).jpg" alt="Still 15" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (16).jpg">
-                                <img src="mediahere/still (16).jpg" alt="Still 16" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (17).jpg">
-                                <img src="mediahere/still (17).jpg" alt="Still 17" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (18).jpg">
-                                <img src="mediahere/still (18).jpg" alt="Still 18" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (19).jpg">
-                                <img src="mediahere/still (19).jpg" alt="Still 19" loading="lazy" decoding="async" />
-                            </div>
-                            <div class="still-slide film-card" data-category="Stills" data-poster="mediahere/still (20).jpg">
-                                <img src="mediahere/still (20).jpg" alt="Still 20" loading="lazy" decoding="async" />
-                            </div>
+                        <div class="stills-pool" data-pool-id="photos" aria-hidden="true">
+                            <div class="still-slide" data-poster="mediahere/still (1).jpg"><img src="mediahere/still (1).jpg" alt="Photo 01" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (2).jpg"><img src="mediahere/still (2).jpg" alt="Photo 02" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (3).jpg"><img src="mediahere/still (3).jpg" alt="Photo 03" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (4).jpg"><img src="mediahere/still (4).jpg" alt="Photo 04" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (5).jpg"><img src="mediahere/still (5).jpg" alt="Photo 05" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (6).jpg"><img src="mediahere/still (6).jpg" alt="Photo 06" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (7).jpg"><img src="mediahere/still (7).jpg" alt="Photo 07" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (8).jpg"><img src="mediahere/still (8).jpg" alt="Photo 08" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (9).jpg"><img src="mediahere/still (9).jpg" alt="Photo 09" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (10).jpg"><img src="mediahere/still (10).jpg" alt="Photo 10" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (11).jpg"><img src="mediahere/still (11).jpg" alt="Photo 11" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (12).jpg"><img src="mediahere/still (12).jpg" alt="Photo 12" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (13).jpg"><img src="mediahere/still (13).jpg" alt="Photo 13" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (14).jpg"><img src="mediahere/still (14).jpg" alt="Photo 14" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (15).jpg"><img src="mediahere/still (15).jpg" alt="Photo 15" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (16).jpg"><img src="mediahere/still (16).jpg" alt="Photo 16" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (17).jpg"><img src="mediahere/still (17).jpg" alt="Photo 17" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (18).jpg"><img src="mediahere/still (18).jpg" alt="Photo 18" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (19).jpg"><img src="mediahere/still (19).jpg" alt="Photo 19" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/still (20).jpg"><img src="mediahere/still (20).jpg" alt="Photo 20" loading="lazy" decoding="async" /></div>
                         </div>
 
-                        <!-- Bottom Scrubber Track with Left/Right Arrows -->
-                        <div class="stills-scrubber-bar">
-                            <button type="button" id="stills-track-prev" class="stills-track-arrow" aria-label="Step Backward">&#9664;</button>
-                            <div id="stills-scrubber-track" class="stills-scrubber-track" role="slider" aria-label="Stills Carousel Progress" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" tabindex="0">
-                                <div id="stills-scrubber-fill" class="stills-scrubber-fill"></div>
+                        <div class="stills-scrubber-bar" data-scrubber-id="photos">
+                            <button type="button" class="stills-track-arrow carousel-track-prev" aria-label="Step Backward">&#9664;</button>
+                            <div class="stills-scrubber-track" role="slider" aria-label="Photos Carousel Progress" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" tabindex="0">
+                                <div class="stills-scrubber-fill"></div>
                             </div>
-                            <button type="button" id="stills-track-next" class="stills-track-arrow" aria-label="Step Forward">&#9654;</button>
+                            <button type="button" class="stills-track-arrow carousel-track-next" aria-label="Step Forward">&#9654;</button>
                         </div>
                     </div>
 
-                    <!-- ==========================================
-                         4. MASTERCLASS (Single Film)
-                         ========================================== -->
+                  
+                    <div class="works-category-block" data-category-block="Words">
+                        <div class="carousel-header-row">
+                            <div>
+                                <h3 class="category-heading">Words</h3>
+                                <p class="category-subtext">Some stories deserve to be read, shared, and kept. We write and develop stories, storybooks, comics, and publications that make ideas accessible, meaningful, and memorable.</p>
+                            </div>
+                        </div>
+
+                        <div class="stills-stage-shell stills-stage-shell-portrait" data-carousel-id="words" data-carousel-orientation="portrait" aria-label="Words Portrait Carousel">
+                            <button type="button" class="stills-nav-btn carousel-prev-btn" aria-label="Previous Word Page">&#8592;</button>
+
+                            <div class="stills-stage stills-static stills-stage-portrait" role="region" aria-roledescription="carousel" aria-label="Words and Publications Portrait Carousel" data-static="true">
+                                <div class="still-slot still-slot-prev"></div>
+                                <div class="still-slot still-slot-center"></div>
+                                <div class="still-slot still-slot-next"></div>
+                            </div>
+
+                            <button type="button" class="stills-nav-btn carousel-next-btn" aria-label="Next Word Page">&#8594;</button>
+                        </div>
+
+                        <div class="stills-pool" data-pool-id="words" aria-hidden="true">
+                            <div class="still-slide" data-poster="mediahere/IMG_9339.JPG"><img src="mediahere/IMG_9339.JPG" alt="Words 01" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/OXFAM Case Stories 1.png"><img src="mediahere/OXFAM Case Stories 1.png" alt="Words 02" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/OXFAM Case Stories 2.png"><img src="mediahere/OXFAM Case Stories 2.png" alt="Words 03" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/OXFAM Case Stories 3.png"><img src="mediahere/OXFAM Case Stories 3.png" alt="Words 04" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/OXFAM Case Stories 4.png"><img src="mediahere/OXFAM Case Stories 4.png" alt="Words 05" loading="lazy" decoding="async" /></div>
+                            <div class="still-slide" data-poster="mediahere/USAID_TAF Book Series.jpeg"><img src="mediahere/USAID_TAF Book Series.jpeg" alt="Words 06" loading="lazy" decoding="async" /></div>
+                        </div>
+
+                        <div class="stills-scrubber-bar" data-scrubber-id="words">
+                            <button type="button" class="stills-track-arrow carousel-track-prev" aria-label="Step Backward">&#9664;</button>
+                            <div class="stills-scrubber-track" role="slider" aria-label="Words Carousel Progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" tabindex="0">
+                                <div class="stills-scrubber-fill"></div>
+                            </div>
+                            <button type="button" class="stills-track-arrow carousel-track-next" aria-label="Step Forward">&#9654;</button>
+                        </div>
+                    </div>
+
+                    
                     <div class="works-category-block" data-category-block="Masterclass">
                         <h3 class="category-heading">Masterclass</h3>
+                        <p class="category-subtext">We design workshops, masterclasses, and learning experiences that equip individuals, communities, and organizations with the skills and confidence to tell stories that matter.</p>
                         <div class="masterclass-single-grid">
-                            <div class="film-card yellow-cursor-box"
-                                 data-category="Masterclass"
-                                 data-media-type="full-video"
-                                 data-title="Balaw Balaw Impact Storytelling"
-                                 data-year="Masterclass"
-                                
-                                 data-poster="mediahere/7.png"
-                                 data-video="mediahere/7 Balaw Balaw Impact Storytelling.mp4">
+                            <div class="film-card yellow-cursor-box" data-category="Masterclass" data-media-type="full-video" data-title="Balaw Balaw Impact Storytelling" data-year="Masterclass" data-poster="mediahere/7.png" data-video="mediahere/7 Balaw Balaw Impact Storytelling.mp4">
                                 <img src="mediahere/7.png" alt="Balaw Balaw Impact Storytelling Masterclass" loading="lazy" decoding="async" />
                                 <div class="film-card-overlay">
                                     <span class="film-tag">Masterclass</span>
@@ -502,17 +362,11 @@
                         </div>
                     </div>
 
-                    <!-- ==========================================
-                         5. STRATEGIC PARTNERS
-                         ========================================== -->
+                   
                     <div class="works-category-block" data-category-block="Strategic Partners">
                         <h3 class="category-heading">Strategic Partners</h3>
                         <div class="partners-banner-wrap">
-                            <img class="partners-banner-img"
-                                 src="mediahere/Sine Soledad Studio.png"
-                                 alt="Sine Soledad Studio Strategic Partners"
-                                 loading="lazy"
-                                 decoding="async" />
+                            <img class="partners-banner-img" src="mediahere/Sine Soledad Studio.png" alt="Sine Soledad Studio Strategic Partners" loading="lazy" decoding="async" />
                         </div>
                     </div>
 
@@ -520,7 +374,7 @@
             </div>
         </section>
 
-        <!-- SECTION 3: SERVICES -->
+       
         <section id="about" class="page-section">
             <div class="section-inner">
                 <span class="eyebrow">SERVICES</span>
@@ -531,52 +385,42 @@
                         <span class="stat-number">Film Production</span>
                         <span class="stat-label">Sine Soledad produces independent films rooted in people, places, and issues that matter. We create stories for film festivals, theaters, community screenings, and spaces where stories can move conversations and inspire change.</span>
                     </a>
-
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Films">
                         <span class="stat-number">Film Impact &amp; Campaigns</span>
                         <span class="stat-label">A good story goes on after the credit roll. We work with filmmakers, organizations, and community stakeholders to develop impact strategies that raise awareness, support livelihoods, mobilize communities, and contribute to policy change.</span>
                     </a>
-
-                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motion">
+                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motions">
                         <span class="stat-number">Short Video Production</span>
                         <span class="stat-label">Have a story to tell but need something shorter? We turn your impactful projects into compelling videos for organizations, campaigns, events, and initiatives. From planning to production, we'll help you find the right way to tell your story.</span>
                     </a>
-
-                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motion">
+                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motions">
                         <span class="stat-number">Animation</span>
                         <span class="stat-label">Some stories are better brought to life through animation. We transform your ideas and narratives into engaging animated experiences, making information easier to understand and stories more memorable.</span>
                     </a>
-
-                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Motion">
+                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Reels">
                         <span class="stat-number">Social Media Reels &amp; Content</span>
                         <span class="stat-label">Let's make your stories stand out in the digital world. We create engaging reels and visual content that can capture attention, communicate your message, and connect with the people you want to reach.</span>
                     </a>
-
-                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Stills">
+                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Photos">
                         <span class="stat-number">Photography</span>
                         <span class="stat-label">We believe a story has moments worth remembering. Through documentary-inspired photography, we capture people, communities, cultures, places, and the meaningful moments in between with our dedicated photographers.</span>
                     </a>
-
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="all">
                         <span class="stat-number">Illustration &amp; Visual Design</span>
                         <span class="stat-label">From an initial idea to a fully developed visual identity, we create illustrations, graphics, and layouts that make your message clearer and more engaging.</span>
                     </a>
-
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="all">
                         <span class="stat-number">Web Design and Development</span>
                         <span class="stat-label">Your digital space should tell your story, too. We create thoughtful websites that bring your ideas, work, and identity together, helping you connect with audiences and give your stories a home online.</span>
                     </a>
-
-                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="all">
+                    <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Words">
                         <span class="stat-number">Written Stories &amp; Publications</span>
                         <span class="stat-label">Some stories deserve to be read, shared, and kept. We write and develop stories, storybooks, comics, and publications that make ideas accessible, meaningful, and memorable.</span>
                     </a>
-
                     <a href="#works" class="stat-box service-link-box yellow-cursor-box" data-target-filter="Masterclass">
                         <span class="stat-number">Storytelling Masterclasses</span>
                         <span class="stat-label">Everyone has a story worth telling. We design workshops, masterclasses, and learning experiences that equip individuals, communities, and organizations with the skills and confidence to tell stories that matter.</span>
                     </a>
-
                     <div class="stat-box service-box-static service-box-center" aria-label="Transcription and translation services">
                         <span class="stat-number">Transcription and translation services</span>
                         <span class="stat-label">Stories travel across languages, and we are here to help them get there. Through our global network, we offer transcription and translation support in Philippine languages, Bahasa Indonesia, Thai, Spanish, Portuguese, Swahili, French… you name it, we got it!</span>
@@ -585,7 +429,6 @@
             </div>
         </section>
 
-        <!-- SECTION 4: CONTACT -->
         <section id="contact" class="page-section">
             <div class="section-inner">
                 <span class="eyebrow">CONTACT</span>
@@ -595,23 +438,14 @@
                     <a href="mailto:hello@sinesoledad.com" class="direct-email-link">hello@sinesoledad.com</a>.
                 </p>
                 <div class="contact-actions social-links">
-                    <a href="https://www.instagram.com/sinesoledad.studio/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="social-icon-link yellow-cursor-box"
-                       aria-label="Sine Soledad Studio on Instagram">
+                    <a href="https://www.instagram.com/sinesoledad.studio/" target="_blank" rel="noopener noreferrer" class="social-icon-link yellow-cursor-box" aria-label="Sine Soledad Studio on Instagram">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.2" />
                             <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2" />
                             <circle cx="17.6" cy="6.4" r="1.35" fill="currentColor" />
                         </svg>
                     </a>
-
-                    <a href="https://www.linkedin.com/company/sine-soledad-studios/home/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="social-icon-link social-icon-linkedin yellow-cursor-box"
-                       aria-label="Sine Soledad Studio on LinkedIn">
+                    <a href="https://www.linkedin.com/company/sine-soledad-studios/home/" target="_blank" rel="noopener noreferrer" class="social-icon-link social-icon-linkedin yellow-cursor-box" aria-label="Sine Soledad Studio on LinkedIn">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="2" y="2" width="20" height="20" rx="3.2" fill="currentColor" />
                             <rect x="6.1" y="9.8" width="2.3" height="7.6" fill="#080808" />
@@ -625,7 +459,7 @@
 
     </main>
 
-    <!-- FOOTER -->
+   
     <footer id="site-footer">
         <div class="footer-inner">
             <p class="footer-tagline">Home of global stories with Impact</p>
@@ -634,33 +468,26 @@
         </div>
     </footer>
 
-    <!-- MEDIA MODAL (Preview mode for Films / Full YouTube-style player for Motion & Masterclass) -->
+    
     <div id="film-modal" class="film-modal" aria-hidden="true">
         <div id="film-modal-backdrop" class="film-modal-backdrop"></div>
         <div id="film-modal-box" class="film-modal-box">
             <button type="button" id="close-modal-btn" class="close-modal-btn" title="Close Player">&times;</button>
 
             <div id="preview-media-wrapper" class="preview-media-wrapper">
-                <!-- Poster / Photo view -->
                 <img id="preview-poster" src="" alt="Work Preview" decoding="async" />
-
-                <!-- Video element (lazy-loaded on click) -->
                 <video id="preview-video" playsinline preload="none"></video>
 
-                <!-- Center Play/Pause Effect Overlay (for Full Film / Motion mode) -->
                 <div id="player-center-effect" class="player-center-effect" aria-hidden="true">
                     <span id="player-center-icon" class="player-center-icon">&#10074;&#10074;</span>
                 </div>
 
-                <!-- Preview Status Badge & Auto Progress Bar (for Films 15s preview mode only) -->
                 <div id="preview-badge" class="preview-badge">Preview in 3...</div>
                 <div id="preview-progress-track" class="preview-progress-track">
                     <div id="preview-progress-bar" class="preview-progress-bar"></div>
                 </div>
 
-                <!-- Custom YouTube-Style Controls Bar (for Motion & Masterclass Full-Film mode) -->
                 <div id="player-controls" class="player-controls" aria-label="Video Controls">
-                    <!-- Interactive Yellow Seek / Progress Bar -->
                     <div id="player-seek-track" class="player-seek-track" role="slider" aria-label="Seek video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
                         <div id="player-seek-fill" class="player-seek-fill"></div>
                         <div id="player-seek-thumb" class="player-seek-thumb"></div>
@@ -695,6 +522,11 @@
                 </div>
                 <h3 id="preview-title"></h3>
                 <p id="preview-desc"></p>
+
+                <div id="preview-impact-section" class="preview-impact-section" style="display: none;">
+                    <h4 id="preview-impact-title" class="preview-impact-title"></h4>
+                    <ul id="preview-impact-list" class="preview-impact-list"></ul>
+                </div>
             </div>
         </div>
     </div>

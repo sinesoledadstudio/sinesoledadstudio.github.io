@@ -5,7 +5,9 @@
     const wheelHoles = document.getElementById("wheel-holes");
     const sprocketDots = document.getElementById("sprocket-dots");
 
-    // 1. Wavy sun flames (16 around the reel)
+    if (!flamesContainer || !raysContainer || !wheelHoles || !sprocketDots) return;
+
+    
     const numFlames = 16;
     for (let i = 0; i < numFlames; i++) {
         const angle = (i * 360) / numFlames;
@@ -23,10 +25,7 @@
         mainFlame.setAttribute("stroke-linejoin", "round");
 
         const innerStreak = document.createElementNS(svgNS, "path");
-        innerStreak.setAttribute(
-            "d",
-            "M 197,125 C 194,104 199,88 199,66"
-        );
+        innerStreak.setAttribute("d", "M 197,125 C 194,104 199,88 199,66");
         innerStreak.setAttribute("fill", "none");
         innerStreak.setAttribute("stroke", "url(#flameHighlightGrad)");
         innerStreak.setAttribute("stroke-width", "3.2");
@@ -37,7 +36,7 @@
         flamesContainer.appendChild(flameGroup);
     }
 
-    // 2. Thin radiating lines around the flames
+    
     const rayAngles = [
         -86, -77, -68, -59, -51, -42, -33, -24, -15, -6, 3, 12, 21, 30, 39, 48,
         57, 66, 75, 84, 93, 102, 111, 120, 129, 138, 147, 156, 165, 174, 183, 192,
@@ -49,14 +48,14 @@
         const outerR = idx % 3 === 0 ? 186 : 172;
         const line = document.createElementNS(svgNS, "line");
         line.setAttribute("x1", "200");
-        line.setAttribute("y1", 200 - innerR);
+        line.setAttribute("y1", String(200 - innerR));
         line.setAttribute("x2", "200");
-        line.setAttribute("y2", 200 - outerR);
+        line.setAttribute("y2", String(200 - outerR));
         line.setAttribute("transform", `rotate(${deg} 200 200)`);
         raysContainer.appendChild(line);
     });
 
-    // 3. 6 Circular reel openings
+    
     const numHoles = 6;
     const orbitRadius = 42;
     const holeRadius = 15;
@@ -70,9 +69,9 @@
         const holeGroup = document.createElementNS(svgNS, "g");
 
         const yellowBase = document.createElementNS(svgNS, "circle");
-        yellowBase.setAttribute("cx", cx);
-        yellowBase.setAttribute("cy", cy);
-        yellowBase.setAttribute("r", holeRadius);
+        yellowBase.setAttribute("cx", String(cx));
+        yellowBase.setAttribute("cy", String(cy));
+        yellowBase.setAttribute("r", String(holeRadius));
         yellowBase.setAttribute("fill", "#f2d449");
         holeGroup.appendChild(yellowBase);
 
@@ -80,28 +79,28 @@
         const clipPath = document.createElementNS(svgNS, "clipPath");
         clipPath.setAttribute("id", clipId);
         const clipCircle = document.createElementNS(svgNS, "circle");
-        clipCircle.setAttribute("cx", cx);
-        clipCircle.setAttribute("cy", cy);
-        clipCircle.setAttribute("r", holeRadius);
+        clipCircle.setAttribute("cx", String(cx));
+        clipCircle.setAttribute("cy", String(cy));
+        clipCircle.setAttribute("r", String(holeRadius));
         clipPath.appendChild(clipCircle);
         holeGroup.appendChild(clipPath);
 
-        const isTopOrBottom = (i === 0 || i === 3);
+        const isTopOrBottom = i === 0 || i === 3;
         const shadowRadius = holeRadius * 1.45;
         const inwardShift = isTopOrBottom ? 13.5 : 16.5;
 
         const blackCircle = document.createElementNS(svgNS, "circle");
-        blackCircle.setAttribute("cx", cx - Math.cos(rad) * inwardShift);
-        blackCircle.setAttribute("cy", cy - Math.sin(rad) * inwardShift);
-        blackCircle.setAttribute("r", shadowRadius);
+        blackCircle.setAttribute("cx", String(cx - Math.cos(rad) * inwardShift));
+        blackCircle.setAttribute("cy", String(cy - Math.sin(rad) * inwardShift));
+        blackCircle.setAttribute("r", String(shadowRadius));
         blackCircle.setAttribute("fill", "#232323");
         blackCircle.setAttribute("clip-path", `url(#${clipId})`);
         holeGroup.appendChild(blackCircle);
 
         const borderCircle = document.createElementNS(svgNS, "circle");
-        borderCircle.setAttribute("cx", cx);
-        borderCircle.setAttribute("cy", cy);
-        borderCircle.setAttribute("r", holeRadius);
+        borderCircle.setAttribute("cx", String(cx));
+        borderCircle.setAttribute("cy", String(cy));
+        borderCircle.setAttribute("r", String(holeRadius));
         borderCircle.setAttribute("fill", "none");
         borderCircle.setAttribute("stroke", "#2c2a24");
         borderCircle.setAttribute("stroke-width", "1.5");
@@ -112,8 +111,8 @@
         const dotDeg = i * 60 - 60;
         const dotRad = (dotDeg * Math.PI) / 180;
         const dot = document.createElementNS(svgNS, "circle");
-        dot.setAttribute("cx", 200 + 22 * Math.cos(dotRad));
-        dot.setAttribute("cy", 200 + 22 * Math.sin(dotRad));
+        dot.setAttribute("cx", String(200 + 22 * Math.cos(dotRad)));
+        dot.setAttribute("cy", String(200 + 22 * Math.sin(dotRad)));
         dot.setAttribute("r", "2.1");
         sprocketDots.appendChild(dot);
     }
@@ -164,16 +163,16 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 1. Spin the grey wheel in the center for 3 seconds on the grey screen
+    
     wheelGroup?.classList.add("spin-intro");
 
-    // 2. Pop out the yellow sun & rays after 3 seconds
+   
     setTimeout(() => {
         wheelGroup?.classList.remove("spin-intro");
         sunGroup?.classList.add("popped");
     }, 3000);
 
-    // 3. Dock logo to hero slot (5 seconds total)
+    
     setTimeout(() => {
         introFinished = true;
         introBackdrop?.classList.add("hidden");
@@ -188,7 +187,6 @@ window.addEventListener("DOMContentLoaded", () => {
         }, 1500);
     }, 5000);
 
-    // Throttled scroll docking to prevent lag
     window.addEventListener("scroll", () => {
         if (!introFinished || scrollRafId !== null) return;
         scrollRafId = requestAnimationFrame(() => {
@@ -208,7 +206,6 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 4. Tap Pill Glide + 1-Second Skeleton Handoff for Sun Works
     const worksTabsContainer = document.querySelector(".works-tabs");
     const workTabs = Array.from(document.querySelectorAll(".work-tab"));
     const tabGlideIndicator = document.getElementById("tab-glide-indicator");
@@ -252,7 +249,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     function filterWorksByCategory(filter, options = {}) {
-        const { instant = false, showSkeleton = true } = options;
+        const { showSkeleton = true } = options;
         activeFilter = filter;
 
         workTabs.forEach((tab) => {
@@ -261,7 +258,7 @@ window.addEventListener("DOMContentLoaded", () => {
             tab.setAttribute("aria-selected", String(isActive));
         });
 
-        syncTabGlideIndicator(instant);
+        syncTabGlideIndicator(false);
 
         if (skeletonTimeoutId !== null) {
             clearTimeout(skeletonTimeoutId);
@@ -312,20 +309,15 @@ window.addEventListener("DOMContentLoaded", () => {
         worksTabsContainer.addEventListener("scroll", () => syncTabGlideIndicator(true), { passive: true });
     }
 
-    // 5. Service Boxes -> Filter Sun Works & scroll (skip static boxes)
     document.querySelectorAll(".service-link-box:not(.service-box-static)").forEach((box) => {
         box.addEventListener("click", (e) => {
             e.preventDefault();
             const targetFilter = box.dataset.targetFilter || "all";
             filterWorksByCategory(targetFilter, { showSkeleton: true });
-            const worksSection = document.getElementById("works");
-            if (worksSection) {
-                worksSection.scrollIntoView({ behavior: "smooth" });
-            }
+            document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
         });
     });
 
-    // Guard: Static service boxes are strictly non-clickable
     document.querySelectorAll(".service-box-static").forEach((box) => {
         box.addEventListener("click", (e) => {
             e.preventDefault();
@@ -333,7 +325,6 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 6. Smooth scroll for nav links
     document.querySelectorAll('a[href^="#"]:not(.service-link-box)').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
             const targetId = anchor.getAttribute("href");
@@ -347,7 +338,6 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 7. Cursor-Tracking Yellow Gradient Glow (skip Strategic Partners banner & static boxes)
     document.querySelectorAll(".yellow-cursor-box").forEach((box) => {
         if (box.closest('[data-category-block="Strategic Partners"]') || box.classList.contains("service-box-static")) return;
 
@@ -363,14 +353,12 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Guard: Strategic Partners image is strictly static (never opens modal)
     document.querySelectorAll('[data-category-block="Strategic Partners"] .film-card, .partners-banner-wrap, .partners-banner-img').forEach((el) => {
         el.addEventListener("click", (e) => {
             e.stopPropagation();
         });
     });
 
-    // 8. Modal: 15s Preview Mode (Films) + YouTube-Style Full Film Player (Motion & Masterclass)
     const filmModal = document.getElementById("film-modal");
     const filmModalBackdrop = document.getElementById("film-modal-backdrop");
     const filmModalBox = document.getElementById("film-modal-box");
@@ -383,6 +371,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const previewMetaDot = document.getElementById("preview-meta-dot");
     const previewTrailerLink = document.getElementById("preview-trailer-link");
     const previewDesc = document.getElementById("preview-desc");
+    const previewImpactSection = document.getElementById("preview-impact-section");
+    const previewImpactTitle = document.getElementById("preview-impact-title");
+    const previewImpactList = document.getElementById("preview-impact-list");
     const previewBadge = document.getElementById("preview-badge");
     const previewProgressTrack = document.getElementById("preview-progress-track");
     const previewProgressBar = document.getElementById("preview-progress-bar");
@@ -516,6 +507,37 @@ window.addEventListener("DOMContentLoaded", () => {
         resetPreviewTimers();
     }
 
+    function renderImpactSection(card) {
+        if (!previewImpactSection || !previewImpactTitle || !previewImpactList) return;
+        const impactTitle = (card.dataset.impactTitle || "").trim();
+        const rawItems = (card.dataset.impactItems || "").trim();
+
+        previewImpactList.innerHTML = "";
+
+        if (!rawItems) {
+            previewImpactSection.style.display = "none";
+            return;
+        }
+
+        const items = rawItems
+            .split("||")
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+        if (!items.length) {
+            previewImpactSection.style.display = "none";
+            return;
+        }
+
+        previewImpactTitle.textContent = impactTitle || "Impact work";
+        items.forEach((text) => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            previewImpactList.appendChild(li);
+        });
+        previewImpactSection.style.display = "block";
+    }
+
     function startVideoPreview(videoUrl) {
         previewVideo.muted = true;
         previewVideo.controls = false;
@@ -591,7 +613,8 @@ window.addEventListener("DOMContentLoaded", () => {
     function openCardInModal(card) {
         if (!card) return;
         if (card.closest('[data-category-block="Strategic Partners"]')) return;
-        if (card.closest('[data-category-block="Stills"]')) return;
+        if (card.closest('[data-category-block="Photos"]')) return;
+        if (card.closest('[data-category-block="Words"]')) return;
 
         resetPreviewTimers();
 
@@ -605,6 +628,7 @@ window.addEventListener("DOMContentLoaded", () => {
         previewMeta.textContent = card.dataset.year || "";
         previewDesc.textContent = card.dataset.desc || "";
         previewPoster.src = card.dataset.poster || "";
+        renderImpactSection(card);
 
         if (trailerUrl && previewTrailerLink && previewMetaDot) {
             previewTrailerLink.href = trailerUrl;
@@ -628,7 +652,7 @@ window.addEventListener("DOMContentLoaded", () => {
         filmModal.setAttribute("aria-hidden", "false");
 
         if (isPhotoOnly) {
-            previewBadge.textContent = "Poster / Photo View";
+            previewBadge.textContent = "Poster View";
             return;
         }
 
@@ -653,151 +677,164 @@ window.addEventListener("DOMContentLoaded", () => {
         }, 1000);
     }
 
-    // 9. Stills 20-Photo Static Rotating Spotlight Carousel (no modal open on click)
-    const stillsPoolCards = Array.from(document.querySelectorAll("#stills-carousel .still-slide"));
-    const stillsStage = document.getElementById("stills-stage");
-    const stillsPrevBtn = document.getElementById("stills-prev-btn");
-    const stillsNextBtn = document.getElementById("stills-next-btn");
-    const stillsTrackPrev = document.getElementById("stills-track-prev");
-    const stillsTrackNext = document.getElementById("stills-track-next");
-    const stillsScrubberTrack = document.getElementById("stills-scrubber-track");
-    const stillsScrubberFill = document.getElementById("stills-scrubber-fill");
+    function initCarousel(poolId, shellId, scrubberId, fallbackAlt) {
+        const poolCards = Array.from(document.querySelectorAll(`[data-pool-id="${poolId}"] .still-slide`));
+        const shell = document.querySelector(`[data-carousel-id="${shellId}"]`);
+        const stage = shell?.querySelector(".stills-stage");
+        const prevBtn = shell?.querySelector(".carousel-prev-btn");
+        const nextBtn = shell?.querySelector(".carousel-next-btn");
+        const scrubberBar = document.querySelector(`[data-scrubber-id="${scrubberId}"]`);
+        const trackPrev = scrubberBar?.querySelector(".carousel-track-prev");
+        const trackNext = scrubberBar?.querySelector(".carousel-track-next");
+        const scrubberTrack = scrubberBar?.querySelector(".stills-scrubber-track");
+        const scrubberFill = scrubberBar?.querySelector(".stills-scrubber-fill");
 
-    let currentStillIndex = 0;
-    let isScrubbingStills = false;
+        if (!poolCards.length || !stage) return;
 
-    function getStillAt(offset) {
-        const total = stillsPoolCards.length;
-        if (!total) return null;
-        return stillsPoolCards[(currentStillIndex + offset + total) % total];
-    }
+        let currentIndex = 0;
+        let isScrubbing = false;
+        const preloadedUrls = new Set();
 
-    function syncStillsScrubber() {
-        const total = stillsPoolCards.length;
-        if (!total) return;
-        const pct = ((currentStillIndex + 1) / total) * 100;
-        if (stillsScrubberFill) {
-            stillsScrubberFill.style.width = `${pct}%`;
+        function getAt(offset) {
+            const total = poolCards.length;
+            return poolCards[(currentIndex + offset + total) % total];
         }
-        if (stillsScrubberTrack) {
-            stillsScrubberTrack.setAttribute("aria-valuenow", String(currentStillIndex + 1));
+
+        function preloadAdjacent() {
+            [-2, -1, 0, 1, 2].forEach((offset) => {
+                const card = getAt(offset);
+                const src = card?.dataset.poster || card?.querySelector("img")?.getAttribute("src");
+                if (!src || preloadedUrls.has(src)) return;
+                preloadedUrls.add(src);
+                const pre = new Image();
+                pre.decoding = "async";
+                pre.src = src;
+            });
         }
-    }
 
-    function renderStillsStage(direction = null) {
-        if (!stillsStage || !stillsPoolCards.length) return;
-
-        const prevCard = getStillAt(-1);
-        const centerCard = getStillAt(0);
-        const nextCard = getStillAt(1);
-
-        const slots = [
-            { className: "still-slot-prev", card: prevCard, offset: -1, label: "Previous still" },
-            { className: "still-slot-center", card: centerCard, offset: 0, label: "Current still" },
-            { className: "still-slot-next", card: nextCard, offset: 1, label: "Next still" }
-        ];
-
-        stillsStage.innerHTML = "";
-
-        slots.forEach(({ className, card, offset, label }) => {
-            if (!card) return;
-            const imgSrc = card.dataset.poster || card.querySelector("img")?.getAttribute("src") || "";
-            const imgAlt = card.querySelector("img")?.getAttribute("alt") || "Still";
-
-            const slot = document.createElement("div");
-            slot.className = `still-slot ${className}`;
-            if (direction === "next") slot.classList.add("is-rotating-next");
-            if (direction === "prev") slot.classList.add("is-rotating-prev");
-            slot.setAttribute("aria-label", `${label}: ${imgAlt}`);
-
-            const img = document.createElement("img");
-            img.src = imgSrc;
-            img.alt = imgAlt;
-            img.loading = "eager";
-            img.decoding = "async";
-            img.draggable = false;
-            slot.appendChild(img);
-
-            if (offset !== 0) {
-                slot.setAttribute("role", "button");
-                slot.setAttribute("tabindex", "0");
-                slot.addEventListener("click", () => rotateStills(offset));
-                slot.addEventListener("keydown", (e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        rotateStills(offset);
-                    }
-                });
-            } else {
-                slot.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                });
+        function syncScrubber() {
+            const total = poolCards.length;
+            const pct = ((currentIndex + 1) / total) * 100;
+            if (scrubberFill) scrubberFill.style.width = `${pct}%`;
+            if (scrubberTrack) {
+                scrubberTrack.setAttribute("aria-valuemax", String(total));
+                scrubberTrack.setAttribute("aria-valuenow", String(currentIndex + 1));
             }
+        }
 
-            stillsStage.appendChild(slot);
+        function rotate(delta) {
+            const total = poolCards.length;
+            currentIndex = (currentIndex + delta + total) % total;
+            render(delta > 0 ? "next" : "prev");
+        }
+
+        function render(direction = null) {
+            const slots = [
+                { className: "still-slot-prev", card: getAt(-1), offset: -1, label: "Previous" },
+                { className: "still-slot-center", card: getAt(0), offset: 0, label: "Current" },
+                { className: "still-slot-next", card: getAt(1), offset: 1, label: "Next" }
+            ];
+
+            const fragment = document.createDocumentFragment();
+
+            slots.forEach(({ className, card, offset, label }) => {
+                if (!card) return;
+                const imgEl = card.querySelector("img");
+                const imgSrc = card.dataset.poster || imgEl?.getAttribute("src") || "";
+                const imgAlt = imgEl?.getAttribute("alt") || fallbackAlt;
+
+                const slot = document.createElement("div");
+                slot.className = `still-slot ${className}`;
+                if (direction === "next") slot.classList.add("is-rotating-next");
+                if (direction === "prev") slot.classList.add("is-rotating-prev");
+                slot.setAttribute("aria-label", `${label}: ${imgAlt}`);
+
+                const img = document.createElement("img");
+                img.src = imgSrc;
+                img.alt = imgAlt;
+                img.loading = "eager";
+                img.decoding = "async";
+                img.draggable = false;
+                slot.appendChild(img);
+
+                if (offset !== 0) {
+                    slot.setAttribute("role", "button");
+                    slot.setAttribute("tabindex", "0");
+                    slot.addEventListener("click", () => rotate(offset));
+                    slot.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            rotate(offset);
+                        }
+                    });
+                } else {
+                    slot.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    });
+                }
+
+                fragment.appendChild(slot);
+            });
+
+            stage.replaceChildren(fragment);
+            syncScrubber();
+            preloadAdjacent();
+        }
+
+        function scrubToClientX(clientX) {
+            if (!scrubberTrack) return;
+            const rect = scrubberTrack.getBoundingClientRect();
+            const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+            const nextIndex = Math.min(
+                poolCards.length - 1,
+                Math.max(0, Math.round(ratio * (poolCards.length - 1)))
+            );
+            if (nextIndex !== currentIndex) {
+                const dir = nextIndex > currentIndex ? "next" : "prev";
+                currentIndex = nextIndex;
+                render(dir);
+            }
+        }
+
+        prevBtn?.addEventListener("click", () => rotate(-1));
+        nextBtn?.addEventListener("click", () => rotate(1));
+        trackPrev?.addEventListener("click", () => rotate(-1));
+        trackNext?.addEventListener("click", () => rotate(1));
+
+        scrubberTrack?.addEventListener("pointerdown", (e) => {
+            isScrubbing = true;
+            scrubberTrack.setPointerCapture?.(e.pointerId);
+            scrubToClientX(e.clientX);
         });
 
-        syncStillsScrubber();
+        scrubberTrack?.addEventListener("pointermove", (e) => {
+            if (!isScrubbing) return;
+            scrubToClientX(e.clientX);
+        });
+
+        const endScrub = () => {
+            isScrubbing = false;
+        };
+        scrubberTrack?.addEventListener("pointerup", endScrub);
+        scrubberTrack?.addEventListener("pointercancel", endScrub);
+
+        scrubberTrack?.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                rotate(-1);
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                rotate(1);
+            }
+        });
+
+        render(null);
     }
 
-    function rotateStills(delta) {
-        const total = stillsPoolCards.length;
-        if (!total) return;
-        currentStillIndex = (currentStillIndex + delta + total) % total;
-        renderStillsStage(delta > 0 ? "next" : "prev");
-    }
+    initCarousel("photos", "photos", "photos", "Photo");
+    initCarousel("words", "words", "words", "Words");
 
-    function scrubStillsToClientX(clientX) {
-        if (!stillsScrubberTrack || !stillsPoolCards.length) return;
-        const rect = stillsScrubberTrack.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-        const nextIndex = Math.min(
-            stillsPoolCards.length - 1,
-            Math.max(0, Math.round(ratio * (stillsPoolCards.length - 1)))
-        );
-        if (nextIndex !== currentStillIndex) {
-            const dir = nextIndex > currentStillIndex ? "next" : "prev";
-            currentStillIndex = nextIndex;
-            renderStillsStage(dir);
-        }
-    }
-
-    stillsPrevBtn?.addEventListener("click", () => rotateStills(-1));
-    stillsNextBtn?.addEventListener("click", () => rotateStills(1));
-    stillsTrackPrev?.addEventListener("click", () => rotateStills(-1));
-    stillsTrackNext?.addEventListener("click", () => rotateStills(1));
-
-    stillsScrubberTrack?.addEventListener("pointerdown", (e) => {
-        isScrubbingStills = true;
-        stillsScrubberTrack.setPointerCapture?.(e.pointerId);
-        scrubStillsToClientX(e.clientX);
-    });
-
-    stillsScrubberTrack?.addEventListener("pointermove", (e) => {
-        if (!isScrubbingStills) return;
-        scrubStillsToClientX(e.clientX);
-    });
-
-    const endStillsScrub = () => {
-        isScrubbingStills = false;
-    };
-    stillsScrubberTrack?.addEventListener("pointerup", endStillsScrub);
-    stillsScrubberTrack?.addEventListener("pointercancel", endStillsScrub);
-
-    stillsScrubberTrack?.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            rotateStills(-1);
-        } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            rotateStills(1);
-        }
-    });
-
-    renderStillsStage(null);
-
-    // Video event listeners for full-film mode
     previewVideo.addEventListener("loadedmetadata", syncSeekUI);
     previewVideo.addEventListener("durationchange", syncSeekUI);
     previewVideo.addEventListener("timeupdate", () => {
@@ -871,11 +908,11 @@ window.addEventListener("DOMContentLoaded", () => {
         seekToClientX(e.clientX);
     });
 
-    const endScrub = () => {
+    const endVideoScrub = () => {
         isScrubbing = false;
     };
-    playerSeekTrack?.addEventListener("pointerup", endScrub);
-    playerSeekTrack?.addEventListener("pointercancel", endScrub);
+    playerSeekTrack?.addEventListener("pointerup", endVideoScrub);
+    playerSeekTrack?.addEventListener("pointercancel", endVideoScrub);
 
     playerSeekTrack?.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") {
@@ -906,10 +943,10 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Bind modal clicks to non-stills, non-partners film cards
     document.querySelectorAll(".film-card").forEach((card) => {
         if (card.closest('[data-category-block="Strategic Partners"]')) return;
-        if (card.closest('[data-category-block="Stills"]')) return;
+        if (card.closest('[data-category-block="Photos"]')) return;
+        if (card.closest('[data-category-block="Words"]')) return;
 
         card.addEventListener("click", () => openCardInModal(card));
     });
@@ -929,7 +966,5 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-
-    // Initial tab pill alignment
     syncTabGlideIndicator(true);
 });

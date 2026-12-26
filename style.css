@@ -16,7 +16,6 @@ body {
     overflow-x: hidden;
 }
 
-
 .yellow-cursor-box {
     position: relative;
     overflow: hidden;
@@ -73,7 +72,6 @@ body {
     pointer-events: none;
 }
 
-
 header#main-header {
     position: fixed;
     top: 0;
@@ -129,7 +127,6 @@ header#main-header.visible {
     transform: scale(0.92);
     transition: transform 0.08s ease;
 }
-
 
 #logo-wrapper {
     position: fixed;
@@ -329,7 +326,6 @@ main.visible,
     background: transparent;
 }
 
-
 .works-tabs {
     position: relative;
     display: flex;
@@ -388,7 +384,6 @@ main.visible,
     border-color: #f4d64c;
     font-weight: bold;
 }
-
 
 .works-skeleton-handoff {
     display: none;
@@ -568,17 +563,25 @@ main.visible,
 }
 
 .carousel-header-row {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
+    display: block;
     margin-bottom: 18px;
 }
 
+.carousel-header-row > div {
+    width: 100%;
+}
+
 .carousel-header-row .category-heading {
-    border-bottom: none;
-    padding-bottom: 0;
-    margin-bottom: 6px;
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid #222222;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+}
+
+.carousel-header-row .category-subtext {
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 .stills-pool {
@@ -766,33 +769,9 @@ main.visible,
     transition: transform 0.16s ease, color 0.16s ease;
 }
 
-
 .page-section p.category-subtext {
     max-width: none;
     width: 100%;
-}
-
-
-.carousel-header-row {
-    display: block;
-    margin-bottom: 18px;
-}
-
-.carousel-header-row > div {
-    width: 100%;
-}
-
-.carousel-header-row .category-heading {
-    display: block;
-    width: 100%;
-    border-bottom: 1px solid #222222;
-    padding-bottom: 10px;
-    margin-bottom: 14px;
-}
-
-.carousel-header-row .category-subtext {
-    margin-top: 0;
-    margin-bottom: 0;
 }
 
 .stills-track-arrow:hover {
@@ -818,7 +797,6 @@ main.visible,
     background: #f4d64c;
     transition: width 0.24s ease;
 }
-
 
 .works-category-block[data-category-block="Strategic Partners"] {
     background-color: transparent;
@@ -909,7 +887,6 @@ main.visible,
     color: #b5b5b5;
 }
 
-
 .direct-email-link {
     color: #f4d64c;
     text-decoration: none;
@@ -998,7 +975,6 @@ main.visible,
     color: #777777;
     letter-spacing: 0.6px;
 }
-
 
 .film-modal {
     position: fixed;
@@ -1413,6 +1389,23 @@ main.visible,
     color: #ffffff;
 }
 
+a.full-video-inline-link,
+a.full-video-inline-link:visited {
+    display: inline-block;
+    color: #f4d64c;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.3px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-bottom: 10px;
+    transition: color 0.2s ease;
+}
+
+a.full-video-inline-link:hover {
+    color: #fff2a6;
+}
+
 .preview-details p {
     font-size: 1.02rem;
     line-height: 1.65;
@@ -1445,7 +1438,6 @@ main.visible,
 .preview-impact-list li {
     margin-bottom: 6px;
 }
-
 
 @media (prefers-reduced-motion: reduce) {
     .tab-glide-indicator,

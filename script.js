@@ -7,7 +7,6 @@
 
     if (!flamesContainer || !raysContainer || !wheelHoles || !sprocketDots) return;
 
-    
     const numFlames = 16;
     for (let i = 0; i < numFlames; i++) {
         const angle = (i * 360) / numFlames;
@@ -36,7 +35,6 @@
         flamesContainer.appendChild(flameGroup);
     }
 
-    
     const rayAngles = [
         -86, -77, -68, -59, -51, -42, -33, -24, -15, -6, 3, 12, 21, 30, 39, 48,
         57, 66, 75, 84, 93, 102, 111, 120, 129, 138, 147, 156, 165, 174, 183, 192,
@@ -55,7 +53,6 @@
         raysContainer.appendChild(line);
     });
 
-    
     const numHoles = 6;
     const orbitRadius = 42;
     const holeRadius = 15;
@@ -134,9 +131,7 @@ window.addEventListener("DOMContentLoaded", () => {
     function updateLogoPosition(instant = false) {
         if (!introFinished || !logoWrapper || !heroLogoSlot) return;
 
-        if (instant) {
-            logoWrapper.style.transition = "none";
-        }
+        if (instant) logoWrapper.style.transition = "none";
 
         const shouldDockToHeader = window.scrollY > 110;
 
@@ -163,16 +158,13 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    
     wheelGroup?.classList.add("spin-intro");
 
-   
     setTimeout(() => {
         wheelGroup?.classList.remove("spin-intro");
         sunGroup?.classList.add("popped");
     }, 3000);
 
-    
     setTimeout(() => {
         introFinished = true;
         introBackdrop?.classList.add("hidden");
@@ -226,9 +218,7 @@ window.addEventListener("DOMContentLoaded", () => {
         const tabRect = activeTab.getBoundingClientRect();
         const offsetLeft = tabRect.left - containerRect.left + worksTabsContainer.scrollLeft;
 
-        if (instant) {
-            tabGlideIndicator.style.transition = "none";
-        }
+        if (instant) tabGlideIndicator.style.transition = "none";
 
         tabGlideIndicator.style.width = `${tabRect.width}px`;
         tabGlideIndicator.style.height = `${tabRect.height}px`;
@@ -305,9 +295,7 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    if (worksTabsContainer) {
-        worksTabsContainer.addEventListener("scroll", () => syncTabGlideIndicator(true), { passive: true });
-    }
+    worksTabsContainer?.addEventListener("scroll", () => syncTabGlideIndicator(true), { passive: true });
 
     document.querySelectorAll(".service-link-box:not(.service-box-static)").forEach((box) => {
         box.addEventListener("click", (e) => {
@@ -367,6 +355,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const previewPoster = document.getElementById("preview-poster");
     const previewVideo = document.getElementById("preview-video");
     const previewTitle = document.getElementById("preview-title");
+    const previewFullVideoLink = document.getElementById("preview-full-video-link");
     const previewMeta = document.getElementById("preview-meta");
     const previewMetaDot = document.getElementById("preview-meta-dot");
     const previewTrailerLink = document.getElementById("preview-trailer-link");
@@ -429,9 +418,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     function syncVolumeUI() {
         const muted = previewVideo.muted || previewVideo.volume === 0;
-        if (playerVolumeBar) {
-            playerVolumeBar.value = String(muted ? 0 : previewVideo.volume);
-        }
+        if (playerVolumeBar) playerVolumeBar.value = String(muted ? 0 : previewVideo.volume);
         if (playerMuteBtn) {
             playerMuteBtn.innerHTML = muted ? "&#128263;" : (previewVideo.volume < 0.5 ? "&#128265;" : "&#128266;");
         }
@@ -445,9 +432,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (playerSeekFill) playerSeekFill.style.width = `${pct}%`;
         if (playerSeekThumb) playerSeekThumb.style.left = `${pct}%`;
         if (playerSeekTrack) playerSeekTrack.setAttribute("aria-valuenow", String(Math.round(pct)));
-        if (playerTimeDisplay) {
-            playerTimeDisplay.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
-        }
+        if (playerTimeDisplay) playerTimeDisplay.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
     }
 
     function seekToClientX(clientX) {
@@ -497,6 +482,8 @@ window.addEventListener("DOMContentLoaded", () => {
         previewVideo.pause();
         previewVideo.classList.remove("playing");
         previewPoster.classList.remove("fade-out");
+        previewProgressBar.style.transition = "none";
+        previewProgressBar.style.width = "0%";
         previewBadge.textContent = labelText;
     }
 
@@ -595,9 +582,7 @@ window.addEventListener("DOMContentLoaded", () => {
         syncVolumeUI();
         syncSeekUI();
 
-        previewVideo.play().then(() => {
-            syncPlayButtonState();
-        }).catch(() => {
+        previewVideo.play().then(syncPlayButtonState).catch(() => {
             previewVideo.muted = true;
             previewVideo.play().finally(syncPlayButtonState);
             syncVolumeUI();
@@ -621,17 +606,36 @@ window.addEventListener("DOMContentLoaded", () => {
         const mediaType = card.dataset.mediaType;
         const videoUrl = card.dataset.video;
         const trailerUrl = card.dataset.trailerUrl;
+        const trailerLabel = card.dataset.trailerLabel || "Click here to watch Full Trailer";
+        const fullVideoUrl = card.dataset.fullVideoUrl;
+        const fullVideoLabel = card.dataset.fullVideoLabel || "Click here to watch full video";
 
         isFullFilmMode = mediaType === "full-video" && Boolean(videoUrl);
 
         previewTitle.textContent = card.dataset.title || "";
         previewMeta.textContent = card.dataset.year || "";
-        previewDesc.textContent = card.dataset.desc || "";
+
+        const descText = (card.dataset.desc || "").trim();
+        previewDesc.textContent = descText;
+        previewDesc.style.display = descText ? "" : "none";
+
         previewPoster.src = card.dataset.poster || "";
         renderImpactSection(card);
 
+        if (previewFullVideoLink) {
+            if (fullVideoUrl) {
+                previewFullVideoLink.href = fullVideoUrl;
+                previewFullVideoLink.textContent = fullVideoLabel;
+                previewFullVideoLink.style.display = "inline-block";
+            } else {
+                previewFullVideoLink.removeAttribute("href");
+                previewFullVideoLink.style.display = "none";
+            }
+        }
+
         if (trailerUrl && previewTrailerLink && previewMetaDot) {
             previewTrailerLink.href = trailerUrl;
+            previewTrailerLink.textContent = trailerLabel;
             previewTrailerLink.style.display = "inline";
             previewMetaDot.style.display = "inline";
         } else if (previewTrailerLink && previewMetaDot) {
@@ -813,9 +817,7 @@ window.addEventListener("DOMContentLoaded", () => {
             scrubToClientX(e.clientX);
         });
 
-        const endScrub = () => {
-            isScrubbing = false;
-        };
+        const endScrub = () => { isScrubbing = false; };
         scrubberTrack?.addEventListener("pointerup", endScrub);
         scrubberTrack?.addEventListener("pointercancel", endScrub);
 
@@ -837,9 +839,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     previewVideo.addEventListener("loadedmetadata", syncSeekUI);
     previewVideo.addEventListener("durationchange", syncSeekUI);
-    previewVideo.addEventListener("timeupdate", () => {
-        if (!isScrubbing) syncSeekUI();
-    });
+    previewVideo.addEventListener("timeupdate", () => { if (!isScrubbing) syncSeekUI(); });
     previewVideo.addEventListener("play", syncPlayButtonState);
     previewVideo.addEventListener("pause", syncPlayButtonState);
     previewVideo.addEventListener("volumechange", syncVolumeUI);
@@ -908,9 +908,7 @@ window.addEventListener("DOMContentLoaded", () => {
         seekToClientX(e.clientX);
     });
 
-    const endVideoScrub = () => {
-        isScrubbing = false;
-    };
+    const endVideoScrub = () => { isScrubbing = false; };
     playerSeekTrack?.addEventListener("pointerup", endVideoScrub);
     playerSeekTrack?.addEventListener("pointercancel", endVideoScrub);
 
